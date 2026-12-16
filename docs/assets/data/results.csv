@@ -1,0 +1,177 @@
+benchmark,model,context_window,context_strategy,planning,action_space,success_rate_pct,mean_cost_usd,significant_vs_baseline_q05,baseline
+SWE-Bench Verified,Nemotron-3 30B,32k,T0,on,predefined_tools,9.40,0.04,,
+SWE-Bench Verified,Nemotron-3 30B,32k,T1,on,predefined_tools,20.60,0.09,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 30B,32k,T2,on,predefined_tools,20.80,0.09,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 30B,32k,T3,on,predefined_tools,23.80,0.11,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 30B,32k,T4,on,predefined_tools,21.20,0.11,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 30B,64k,T0,on,predefined_tools,20.80,0.07,,
+SWE-Bench Verified,Nemotron-3 30B,64k,T1,on,predefined_tools,23.40,0.09,false,T0 at 64k
+SWE-Bench Verified,Nemotron-3 30B,64k,T2,on,predefined_tools,24.40,0.09,false,T0 at 64k
+SWE-Bench Verified,Nemotron-3 30B,64k,T3,on,predefined_tools,26.40,0.10,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 30B,64k,T4,on,predefined_tools,25.80,0.08,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 30B,96k,T0,on,predefined_tools,24.00,0.09,,
+SWE-Bench Verified,Nemotron-3 30B,96k,T1,on,predefined_tools,23.20,0.09,false,T0 at 96k
+SWE-Bench Verified,Nemotron-3 30B,96k,T2,on,predefined_tools,23.60,0.09,false,T0 at 96k
+SWE-Bench Verified,Nemotron-3 30B,96k,T3,on,predefined_tools,23.60,0.09,false,T0 at 96k
+SWE-Bench Verified,Nemotron-3 30B,96k,T4,on,predefined_tools,24.80,0.09,false,T0 at 96k
+SWE-Bench Verified,Nemotron-3 30B,128k,T0,on,predefined_tools,24.80,0.09,,
+SWE-Bench Verified,Nemotron-3 30B,128k,T1,on,predefined_tools,25.00,0.10,false,T0 at 128k
+SWE-Bench Verified,Nemotron-3 30B,128k,T2,on,predefined_tools,26.00,0.10,false,T0 at 128k
+SWE-Bench Verified,Nemotron-3 30B,128k,T3,on,predefined_tools,23.60,0.11,false,T0 at 128k
+SWE-Bench Verified,Nemotron-3 30B,128k,T4,on,predefined_tools,25.20,0.09,false,T0 at 128k
+SWE-Bench Verified,Nemotron-3 30B,128k,T4,off,predefined_tools,13.60,0.02,true,T4 at 128k
+SWE-Bench Verified,Nemotron-3 30B,128k,T4,on,bash_only,10.20,0.03,true,T4 at 128k
+SWE-Bench Verified,Nemotron-3 120B,32k,T0,on,predefined_tools,11.40,0.05,,
+SWE-Bench Verified,Nemotron-3 120B,32k,T1,on,predefined_tools,43.00,0.35,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 120B,32k,T2,on,predefined_tools,42.20,0.36,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 120B,32k,T3,on,predefined_tools,39.60,0.18,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 120B,32k,T4,on,predefined_tools,42.20,0.17,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 120B,64k,T0,on,predefined_tools,34.00,0.10,,
+SWE-Bench Verified,Nemotron-3 120B,64k,T1,on,predefined_tools,45.40,0.39,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 120B,64k,T2,on,predefined_tools,43.20,0.32,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 120B,64k,T3,on,predefined_tools,43.60,0.23,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 120B,64k,T4,on,predefined_tools,41.80,0.21,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 120B,96k,T0,on,predefined_tools,39.60,0.20,,
+SWE-Bench Verified,Nemotron-3 120B,96k,T1,on,predefined_tools,43.20,0.33,false,T0 at 96k
+SWE-Bench Verified,Nemotron-3 120B,96k,T2,on,predefined_tools,45.40,0.37,true,T0 at 96k
+SWE-Bench Verified,Nemotron-3 120B,96k,T3,on,predefined_tools,46.20,0.36,true,T0 at 96k
+SWE-Bench Verified,Nemotron-3 120B,96k,T4,on,predefined_tools,43.40,0.30,false,T0 at 96k
+SWE-Bench Verified,Nemotron-3 120B,128k,T0,on,predefined_tools,40.20,0.25,,
+SWE-Bench Verified,Nemotron-3 120B,128k,T1,on,predefined_tools,44.40,0.39,false,T0 at 128k
+SWE-Bench Verified,Nemotron-3 120B,128k,T2,on,predefined_tools,45.20,0.35,true,T0 at 128k
+SWE-Bench Verified,Nemotron-3 120B,128k,T3,on,predefined_tools,44.00,0.35,false,T0 at 128k
+SWE-Bench Verified,Nemotron-3 120B,128k,T4,on,predefined_tools,44.00,0.34,false,T0 at 128k
+SWE-Bench Verified,Nemotron-3 120B,128k,T4,off,predefined_tools,46.60,0.25,false,T4 at 128k
+SWE-Bench Verified,Nemotron-3 120B,128k,T4,on,bash_only,42.40,0.35,false,T4 at 128k
+SWE-Bench Verified,Nemotron-3 550B,32k,T0,on,predefined_tools,6.40,0.26,,
+SWE-Bench Verified,Nemotron-3 550B,32k,T1,on,predefined_tools,51.40,2.57,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 550B,32k,T2,on,predefined_tools,53.60,2.70,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 550B,32k,T3,on,predefined_tools,58.40,1.25,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 550B,32k,T4,on,predefined_tools,55.60,1.45,true,T0 at 32k
+SWE-Bench Verified,Nemotron-3 550B,64k,T0,on,predefined_tools,29.40,0.97,,
+SWE-Bench Verified,Nemotron-3 550B,64k,T1,on,predefined_tools,63.80,2.22,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 550B,64k,T2,on,predefined_tools,64.60,2.17,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 550B,64k,T3,on,predefined_tools,65.80,1.78,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 550B,64k,T4,on,predefined_tools,63.40,1.78,true,T0 at 64k
+SWE-Bench Verified,Nemotron-3 550B,96k,T0,on,predefined_tools,51.00,1.60,,
+SWE-Bench Verified,Nemotron-3 550B,96k,T1,on,predefined_tools,65.00,2.25,true,T0 at 96k
+SWE-Bench Verified,Nemotron-3 550B,96k,T2,on,predefined_tools,67.20,2.33,true,T0 at 96k
+SWE-Bench Verified,Nemotron-3 550B,96k,T3,on,predefined_tools,66.80,2.32,true,T0 at 96k
+SWE-Bench Verified,Nemotron-3 550B,96k,T4,on,predefined_tools,66.80,1.97,true,T0 at 96k
+SWE-Bench Verified,Nemotron-3 550B,128k,T0,on,predefined_tools,59.80,2.08,,
+SWE-Bench Verified,Nemotron-3 550B,128k,T1,on,predefined_tools,65.20,2.47,true,T0 at 128k
+SWE-Bench Verified,Nemotron-3 550B,128k,T2,on,predefined_tools,67.40,2.64,true,T0 at 128k
+SWE-Bench Verified,Nemotron-3 550B,128k,T3,on,predefined_tools,65.80,2.54,true,T0 at 128k
+SWE-Bench Verified,Nemotron-3 550B,128k,T4,on,predefined_tools,65.80,2.33,true,T0 at 128k
+SWE-Bench Verified,Nemotron-3 550B,128k,T4,off,predefined_tools,67.80,3.31,false,T4 at 128k
+SWE-Bench Verified,Nemotron-3 550B,128k,T4,on,bash_only,69.40,1.11,true,T4 at 128k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,32k,T0,on,predefined_tools,12.60,0.87,,
+SWE-Bench Verified,Mistral-Medium-3.5-128B,32k,T1,on,predefined_tools,64.40,2.16,true,T0 at 32k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,32k,T2,on,predefined_tools,66.20,2.12,true,T0 at 32k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,32k,T3,on,predefined_tools,63.20,2.52,true,T0 at 32k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,32k,T4,on,predefined_tools,63.80,2.04,true,T0 at 32k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,64k,T0,on,predefined_tools,52.80,2.47,,
+SWE-Bench Verified,Mistral-Medium-3.5-128B,64k,T1,on,predefined_tools,69.00,2.65,true,T0 at 64k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,64k,T2,on,predefined_tools,67.80,2.61,true,T0 at 64k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,64k,T3,on,predefined_tools,68.40,2.66,true,T0 at 64k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,64k,T4,on,predefined_tools,66.00,2.48,true,T0 at 64k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,96k,T0,on,predefined_tools,66.20,3.01,,
+SWE-Bench Verified,Mistral-Medium-3.5-128B,96k,T1,on,predefined_tools,68.80,3.13,false,T0 at 96k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,96k,T2,on,predefined_tools,66.20,3.15,false,T0 at 96k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,96k,T3,on,predefined_tools,67.60,3.12,false,T0 at 96k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,96k,T4,on,predefined_tools,68.60,2.85,false,T0 at 96k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,128k,T0,on,predefined_tools,67.40,3.27,,
+SWE-Bench Verified,Mistral-Medium-3.5-128B,128k,T1,on,predefined_tools,68.60,3.25,false,T0 at 128k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,128k,T2,on,predefined_tools,67.00,3.10,false,T0 at 128k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,128k,T3,on,predefined_tools,66.60,3.26,false,T0 at 128k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,128k,T4,on,predefined_tools,68.60,3.14,false,T0 at 128k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,128k,T4,off,predefined_tools,69.00,4.65,false,T4 at 128k
+SWE-Bench Verified,Mistral-Medium-3.5-128B,128k,T4,on,bash_only,45.40,1.72,true,T4 at 128k
+Terminal-Bench 2.1,Nemotron-3 30B,32k,T0,on,predefined_tools,6.74,0.04,,
+Terminal-Bench 2.1,Nemotron-3 30B,32k,T1,on,predefined_tools,11.24,0.12,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 30B,32k,T2,on,predefined_tools,7.87,0.12,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 30B,32k,T3,on,predefined_tools,14.61,0.11,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 30B,32k,T4,on,predefined_tools,17.98,0.11,true,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 30B,64k,T0,on,predefined_tools,11.24,0.08,,
+Terminal-Bench 2.1,Nemotron-3 30B,64k,T1,on,predefined_tools,14.61,0.12,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 30B,64k,T2,on,predefined_tools,11.24,0.12,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 30B,64k,T3,on,predefined_tools,14.61,0.12,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 30B,64k,T4,on,predefined_tools,13.48,0.10,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 30B,96k,T0,on,predefined_tools,12.36,0.11,,
+Terminal-Bench 2.1,Nemotron-3 30B,96k,T1,on,predefined_tools,15.73,0.14,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 30B,96k,T2,on,predefined_tools,11.24,0.15,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 30B,96k,T3,on,predefined_tools,17.98,0.16,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 30B,96k,T4,on,predefined_tools,13.48,0.13,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 30B,128k,T0,on,predefined_tools,11.24,0.12,,
+Terminal-Bench 2.1,Nemotron-3 30B,128k,T1,on,predefined_tools,10.11,0.15,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 30B,128k,T2,on,predefined_tools,16.85,0.15,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 30B,128k,T3,on,predefined_tools,12.36,0.16,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 30B,128k,T4,on,predefined_tools,13.48,0.14,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 30B,128k,T4,off,predefined_tools,8.99,0.08,false,T4 at 128k
+Terminal-Bench 2.1,Nemotron-3 30B,128k,T4,on,bash_only,3.37,0.02,true,T4 at 128k
+Terminal-Bench 2.1,Nemotron-3 120B,32k,T0,on,predefined_tools,19.10,0.09,,
+Terminal-Bench 2.1,Nemotron-3 120B,32k,T1,on,predefined_tools,33.71,0.44,true,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 120B,32k,T2,on,predefined_tools,25.84,0.46,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 120B,32k,T3,on,predefined_tools,22.47,0.13,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 120B,32k,T4,on,predefined_tools,21.35,0.14,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 120B,64k,T0,on,predefined_tools,20.22,0.13,,
+Terminal-Bench 2.1,Nemotron-3 120B,64k,T1,on,predefined_tools,29.21,0.28,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 120B,64k,T2,on,predefined_tools,26.97,0.32,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 120B,64k,T3,on,predefined_tools,26.97,0.20,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 120B,64k,T4,on,predefined_tools,25.84,0.22,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 120B,96k,T0,on,predefined_tools,19.10,0.28,,
+Terminal-Bench 2.1,Nemotron-3 120B,96k,T1,on,predefined_tools,22.47,0.23,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 120B,96k,T2,on,predefined_tools,21.35,0.37,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 120B,96k,T3,on,predefined_tools,28.09,0.32,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 120B,96k,T4,on,predefined_tools,25.84,0.25,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 120B,128k,T0,on,predefined_tools,25.84,0.27,,
+Terminal-Bench 2.1,Nemotron-3 120B,128k,T1,on,predefined_tools,22.47,0.40,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 120B,128k,T2,on,predefined_tools,25.84,0.32,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 120B,128k,T3,on,predefined_tools,26.97,0.30,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 120B,128k,T4,on,predefined_tools,28.09,0.28,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 120B,128k,T4,off,predefined_tools,28.09,0.38,false,T4 at 128k
+Terminal-Bench 2.1,Nemotron-3 120B,128k,T4,on,bash_only,23.60,0.41,false,T4 at 128k
+Terminal-Bench 2.1,Nemotron-3 550B,32k,T0,on,predefined_tools,28.09,0.26,,
+Terminal-Bench 2.1,Nemotron-3 550B,32k,T1,on,predefined_tools,31.46,1.97,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 550B,32k,T2,on,predefined_tools,31.46,1.80,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 550B,32k,T3,on,predefined_tools,38.20,0.74,true,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 550B,32k,T4,on,predefined_tools,32.58,0.82,false,T0 at 32k
+Terminal-Bench 2.1,Nemotron-3 550B,64k,T0,on,predefined_tools,30.34,0.66,,
+Terminal-Bench 2.1,Nemotron-3 550B,64k,T1,on,predefined_tools,41.57,2.11,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 550B,64k,T2,on,predefined_tools,40.45,2.35,false,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 550B,64k,T3,on,predefined_tools,43.82,1.61,true,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 550B,64k,T4,on,predefined_tools,44.94,1.16,true,T0 at 64k
+Terminal-Bench 2.1,Nemotron-3 550B,96k,T0,on,predefined_tools,33.71,1.14,,
+Terminal-Bench 2.1,Nemotron-3 550B,96k,T1,on,predefined_tools,42.70,2.47,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 550B,96k,T2,on,predefined_tools,43.82,2.71,true,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 550B,96k,T3,on,predefined_tools,34.83,2.14,false,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 550B,96k,T4,on,predefined_tools,44.94,1.66,true,T0 at 96k
+Terminal-Bench 2.1,Nemotron-3 550B,128k,T0,on,predefined_tools,34.83,1.65,,
+Terminal-Bench 2.1,Nemotron-3 550B,128k,T1,on,predefined_tools,40.45,2.68,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 550B,128k,T2,on,predefined_tools,40.45,2.37,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 550B,128k,T3,on,predefined_tools,37.08,2.26,false,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 550B,128k,T4,on,predefined_tools,44.94,2.43,true,T0 at 128k
+Terminal-Bench 2.1,Nemotron-3 550B,128k,T4,off,predefined_tools,46.07,2.52,false,T4 at 128k
+Terminal-Bench 2.1,Nemotron-3 550B,128k,T4,on,bash_only,50.56,1.70,false,T4 at 128k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,32k,T0,on,predefined_tools,21.35,0.76,,
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,32k,T1,on,predefined_tools,39.33,2.15,true,T0 at 32k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,32k,T2,on,predefined_tools,35.96,2.45,true,T0 at 32k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,32k,T3,on,predefined_tools,42.70,1.91,true,T0 at 32k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,32k,T4,on,predefined_tools,42.70,1.88,true,T0 at 32k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,64k,T0,on,predefined_tools,30.34,1.78,,
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,64k,T1,on,predefined_tools,37.08,2.74,true,T0 at 64k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,64k,T2,on,predefined_tools,37.08,2.17,false,T0 at 64k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,64k,T3,on,predefined_tools,42.70,2.51,true,T0 at 64k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,64k,T4,on,predefined_tools,38.20,2.51,false,T0 at 64k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,96k,T0,on,predefined_tools,33.71,2.60,,
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,96k,T1,on,predefined_tools,37.08,3.00,false,T0 at 96k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,96k,T2,on,predefined_tools,38.20,3.12,false,T0 at 96k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,96k,T3,on,predefined_tools,39.33,2.84,false,T0 at 96k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,96k,T4,on,predefined_tools,35.96,2.79,false,T0 at 96k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,128k,T0,on,predefined_tools,34.83,3.32,,
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,128k,T1,on,predefined_tools,40.45,3.71,false,T0 at 128k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,128k,T2,on,predefined_tools,37.08,4.16,false,T0 at 128k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,128k,T3,on,predefined_tools,38.20,3.65,false,T0 at 128k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,128k,T4,on,predefined_tools,37.08,2.22,false,T0 at 128k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,128k,T4,off,predefined_tools,39.33,3.71,false,T4 at 128k
+Terminal-Bench 2.1,Mistral-Medium-3.5-128B,128k,T4,on,bash_only,43.82,2.75,false,T4 at 128k

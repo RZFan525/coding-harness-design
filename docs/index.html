@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Empirical Study of Harness Design for Coding Agents</title>
+<meta name="description" content="What a coding-harness component buys depends on the model, the task, and the context budget. A controlled ablation of context management, planning, and the action space across 176 matched settings, four models, and two benchmarks.">
+<link rel="canonical" href="https://rzfan525.github.io/coding-harness-design/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harness Design for Coding Agents">
+<meta property="og:title" content="An Empirical Study of Harness Design for Coding Agents">
+<meta property="og:description" content="What a coding-harness component buys depends on the model, the task, and the context budget. We ablate context management, planning, and the action space across 176 matched settings.">
+<meta property="og:url" content="https://rzfan525.github.io/coding-harness-design/">
+<meta property="og:image" content="https://rzfan525.github.io/coding-harness-design/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An Empirical Study of Harness Design for Coding Agents: 176 matched settings show that what each harness component buys depends on the model, the task, and the context budget.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An Empirical Study of Harness Design for Coding Agents">
+<meta name="twitter:description" content="What a coding-harness component buys depends on the model, the task, and the context budget: 176 matched settings across context management, planning, and the action space.">
+<meta name="twitter:image" content="https://rzfan525.github.io/coding-harness-design/assets/img/og.png">
+<meta name="twitter:image:alt" content="An Empirical Study of Harness Design for Coding Agents: 176 matched settings show that what each harness component buys depends on the model, the task, and the context budget.">
+
+<meta name="citation_title" content="An Empirical Study of Harness Design for Coding Agents">
+<meta name="citation_author" content="Fan, Run-Ze">
+<meta name="citation_author" content="Zhang, Zihao">
+<meta name="citation_author" content="Ma, Simin">
+<meta name="citation_author" content="Hu, Yebowen">
+<meta name="citation_author" content="Wang, Shouju">
+<meta name="citation_author" content="Song, Kaiqiang">
+<meta name="citation_author" content="Liu, Fei">
+<meta name="citation_author" content="Zamani, Hamed">
+<meta name="citation_author" content="Wang, Xiaoyang">
+<meta name="citation_publication_date" content="2026/09/17">
+<meta name="citation_arxiv_id" content="2609.20804">
+<meta name="citation_abstract_html_url" content="https://arxiv.org/abs/2609.20804">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.20804">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.classList.add('js');
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "An Empirical Study of Harness Design for Coding Agents",
+  "author": [
+    {"@type": "Person", "name": "Run-Ze Fan"},
+    {"@type": "Person", "name": "Zihao Zhang"},
+    {"@type": "Person", "name": "Simin Ma"},
+    {"@type": "Person", "name": "Yebowen Hu"},
+    {"@type": "Person", "name": "Shouju Wang"},
+    {"@type": "Person", "name": "Kaiqiang Song"},
+    {"@type": "Person", "name": "Fei Liu"},
+    {"@type": "Person", "name": "Hamed Zamani"},
+    {"@type": "Person", "name": "Xiaoyang Wang"}
+  ],
+  "datePublished": "2026-09-17",
+  "identifier": "arXiv:2609.20804",
+  "sameAs": "https://arxiv.org/abs/2609.20804",
+  "url": "https://rzfan525.github.io/coding-harness-design/"
+}
+</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 7H6a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4v1a3 3 0 0 1-3 3M19 7h-4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4v1a3 3 0 0 1-3 3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path class="solid" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Harness Design for Coding Agents, back to top">
+      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" class="bm-bg"/><rect x="6" y="7" width="16" height="3.4" rx="1.7" class="bm-cm"/><rect x="6" y="12.3" width="11" height="3.4" rx="1.7" class="bm-plan"/><rect x="6" y="17.6" width="14" height="3.4" rx="1.7" class="bm-act"/></svg>
+      <span class="brand-text">Harness Design <span class="brand-sub">for Coding Agents</span></span>
+    </a>
+    <button class="icon-btn nav-menu" id="nav-menu" type="button" aria-label="Open section menu" aria-expanded="false" aria-controls="nav-links">
+      <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#guide">Guide</a>
+      <a href="#harness">Setup</a>
+      <a href="#f1">Findings</a>
+      <a href="#behavior">Behavior</a>
+      <a href="#results">Results</a>
+      <a href="#cite">Cite</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch color theme">
+        <svg class="ico ico-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ico ico-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-sm btn-primary" href="https://arxiv.org/abs/2609.20804" target="_blank" rel="noopener">Paper <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+      <p class="eyebrow-row">
+        <a class="chip chip-mono" href="https://arxiv.org/abs/2609.20804" target="_blank" rel="noopener">arXiv:2609.20804</a>
+        <span class="chip">cs.AI</span>
+        <span class="chip">September 2026</span>
+      </p>
+      <h1>An Empirical Study of Harness Design for Coding Agents</h1>
+
+      <div class="byline">
+        <ul class="authors" aria-label="Authors">
+          <li>Run-Ze Fan<sup>1,*,†</sup></li>
+          <li>Zihao Zhang<sup>3,*,†</sup></li>
+          <li>Simin Ma<sup>2</sup></li>
+          <li>Yebowen Hu<sup>2</sup></li>
+          <li>Shouju Wang<sup>4,†</sup></li>
+          <li>Kaiqiang Song<sup>2</sup></li>
+          <li>Fei Liu<sup>3</sup></li>
+          <li>Hamed Zamani<sup>1</sup></li>
+          <li>Xiaoyang Wang<sup>2</sup></li>
+        </ul>
+        <p class="affils">
+          <span><sup>1</sup>University of Massachusetts Amherst</span>
+          <span><sup>2</sup>Zoom Video Communications</span>
+          <span><sup>3</sup>Emory University</span>
+          <span><sup>4</sup>University of North Carolina at Charlotte</span>
+        </p>
+        <p class="affil-notes"><sup>*</sup>Equal contribution <span class="sep" aria-hidden="true">·</span> <sup>†</sup>Work completed during internships at Zoom Video Communications</p>
+      </div>
+
+      <p class="deck">What a harness component buys depends on the model, the task, and the context budget.</p>
+      <p class="lede">On SWE-Bench Verified, the same predefined tool set adds 15.0 points of success for Nemotron-3 30B, and costs Nemotron-3 550B 3.6 points at about twice the price. We take a coding harness apart and ablate <strong>context management</strong>, <strong>planning</strong>, and the <strong>action space</strong> across 176 matched settings to show when each one pays.</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2609.20804" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg>Read the paper</a>
+        <a class="btn" href="https://arxiv.org/pdf/2609.20804" target="_blank" rel="noopener">PDF</a>
+        <a class="btn" href="https://github.com/RZFan525/coding-harness-design" target="_blank" rel="noopener"><svg class="ico ico-solid" aria-hidden="true"><use href="#i-github"/></svg>Code <span class="soon">coming soon</span></a>
+        <a class="btn" href="#cite"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>Cite</a>
+      </div>
+      <p class="scope">Scope: four models, two benchmarks, four context-window budgets, one run per task. 51,832 agent runs in total.</p>
+    </div>
+
+    <aside class="keyres" id="findings" aria-labelledby="keyres-title">
+      <p class="keyres-title" id="keyres-title">Four findings</p>
+      <ol class="keyres-list">
+        <li data-comp="cm"><a href="#f1">
+          <span class="kr-title">Context management matters most when the window is tight</span>
+          <span class="kr-stats"><span><b>+35.7<svg class="ico ico-arrow" role="img" aria-label="to"><use href="#i-arrow"/></svg>+2.7<small>pts</small></b><em>success gained by managing context, as the window grows from 32k to 128k</em></span></span>
+        </a></li>
+        <li data-comp="cm"><a href="#f2">
+          <span class="kr-title">Elide first, summarize only when needed</span>
+          <span class="kr-stats"><span><b>7<small class="mid">of</small>8</b><em>model–benchmark pairs where staged compaction is the cheapest managed strategy</em></span></span>
+        </a></li>
+        <li data-comp="plan"><a href="#f3">
+          <span class="kr-title">Planning buys accuracy for weaker models and savings for stronger ones</span>
+          <span class="kr-stats kr-2"><span><b>+11.6<small>pts</small></b><em>Nemotron-3 30B</em></span><span><b>−30<small class="u">%</small><small>cost</small></b><em>Nemotron-3 550B</em></span></span>
+        </a></li>
+        <li data-comp="act"><a href="#f4">
+          <span class="kr-title">Tools for bash-weak models, bash-only for bash-capable ones</span>
+          <span class="kr-stats kr-2"><span><b>+15.0<small>pts</small></b><em>with tools, <span class="nowrap">Nemotron-3 30B</span></em></span><span><b>−52<small class="u">%</small><small>cost</small></b><em>with bash-only, <span class="nowrap">Nemotron-3 550B</span></em></span></span>
+        </a></li>
+      </ol>
+      <p class="keyres-foot">Findings 1, 3 and 4 show SWE-Bench Verified numbers (the first is a four-model mean); finding 2 covers both benchmarks.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================== TEASER ============================== -->
+<section class="section section-flush" id="overview">
+  <div class="wrap">
+    <figure class="fig">
+      <div class="fig-head">
+        <p class="fig-title">Dissecting the coding harness</p>
+        <a class="fig-open" href="assets/img/teaser.webp" data-zoom="img-teaser"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: dissecting the coding harness</span></a>
+      </div>
+      <div class="fig-frame">
+        <img id="img-teaser" src="assets/img/teaser.webp" width="2400" height="1130" decoding="async" alt="Hand-drawn overview of the study: three ablated components, the experimental grid, and four findings." aria-describedby="desc-teaser">
+      </div>
+      <figcaption>We systematically ablate context management, planning, and the action space, revealing four conditional effects across context budgets, model capabilities, and task types.</figcaption>
+      <details class="fig-desc"><summary>Text description</summary><p id="desc-teaser">Left: the three ablated components. Context management has five strategies: T0 no management, T1 elision, T2 elision plus recall, T3 summarization, T4 all three. Planning is on or off. The action space is a tool set or bash only. Middle: the systematic ablation covers four models, two benchmarks and four context windows, for 176 settings. Right: the four findings. A larger window lowers the gain from context management; the strategies have similar accuracy but T4 costs least; planning raises accuracy for weaker models and efficiency for stronger ones; predefined tools help weaker models while bash-only helps stronger ones.</p></details>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== GUIDE ============================== -->
+<section class="section section-ink" id="guide">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">In practice</p>
+      <h2>Choosing a harness for your model, task, and budget</h2>
+      <p class="sec-lead">Harness design is a conditional systems problem. These are the conditions our results point to; each rule links to its evidence.</p>
+    </header>
+
+    <div class="guide">
+      <div class="guide-group" data-comp="cm">
+        <h3 class="guide-comp"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Context management</h3>
+        <div class="guide-rows">
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> the context window is tight for how long your trajectories run</p>
+            <p class="g-then"><b>Manage context.</b> At 32k it was worth 35.7 points on SWE-Bench and 9.3 on Terminal-Bench on average, and no managed run hit the window limit.</p>
+            <a class="g-ev" href="#f1">Finding 1</a>
+          </div>
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> the window is generous</p>
+            <p class="g-then"><b>Expect a small, model-dependent gain.</b> At 128k the average gain is 2.7 and 2.8 points, and few of the individual differences are significant.</p>
+            <a class="g-ev" href="#f1">Finding 1</a>
+          </div>
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> you are choosing a compaction strategy</p>
+            <p class="g-then"><b>Elide by rule first, and summarize with the LLM only if that is not enough.</b> Comparable success, and the lowest cost among managed strategies in 7 of 8 model–benchmark pairs. Only the staged strategy starts compacting at 0.6 of the window; the others wait until 0.85.</p>
+            <a class="g-ev" href="#f2">Finding 2</a>
+          </div>
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> you are considering recoverable, “lossless” elision</p>
+            <p class="g-then"><b>Do not expect an accuracy gain.</b> In 56.3% of recall-enabled settings the model never called <code>recall_event</code>, and recall changed success by −0.36 points on average. The staged strategy was not tested without recall.</p>
+            <a class="g-ev" href="#f2">Finding 2</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-group" data-comp="plan">
+        <h3 class="guide-comp"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg>Planning</h3>
+        <div class="guide-rows">
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> your model tends to stop before it attempts an edit</p>
+            <p class="g-then"><b>Turn planning on, and budget for longer runs.</b> It was worth 11.6 points on SWE-Bench for Nemotron-3 30B (significant), whose runs otherwise ended without an edit 68.6% of the time.</p>
+            <a class="g-ev" href="#f3">Finding 3</a>
+          </div>
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> your model is strong and tends to over-verify</p>
+            <p class="g-then"><b>Use planning as a cost lever.</b> On SWE-Bench it cut cost by about 30% for Nemotron-3 550B and 32% for Mistral, with small, non-significant decreases in success.</p>
+            <a class="g-ev" href="#f3">Finding 3</a>
+          </div>
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> your model sits in between</p>
+            <p class="g-then"><b>Test it on your own task type.</b> For Nemotron-3 120B, planning raised cost on SWE-Bench and lowered it on Terminal-Bench, with no accuracy gain on either.</p>
+            <a class="g-ev" href="#f3">Finding 3</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-group" data-comp="act">
+        <h3 class="guide-comp"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Action space</h3>
+        <div class="guide-rows">
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> your model cannot reliably express its work through bash alone</p>
+            <p class="g-then"><b>Provide predefined tools.</b> Nemotron-3 30B lost 15.0 and 10.1 points under bash-only (both significant), often after calling tools the interface did not offer.</p>
+            <a class="g-ev" href="#f4">Finding 4</a>
+          </div>
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> your model does the same work in fewer, denser shell calls</p>
+            <p class="g-then"><b>Consider bash-only; it can be much cheaper.</b> Nemotron-3 550B made 32% and 24% fewer calls and ran at 52% and 30% lower cost, with success up 3.6 points on SWE-Bench (significant). For Nemotron-3 120B, bash-only was not cheaper on either benchmark.</p>
+            <a class="g-ev" href="#f4">Finding 4</a>
+          </div>
+          <div class="guide-row">
+            <p class="g-if"><span>If</span> your workload mixes repository repair with shell-centric tasks</p>
+            <p class="g-then"><b>Check each task type separately.</b> For Mistral the tools were worth 23.2 points on SWE-Bench (significant), while bash-only scored 6.7 points higher on Terminal-Bench (not significant) at higher cost.</p>
+            <a class="g-ev" href="#f4">Finding 4</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="guide-caveat">Each condition is a behavior observed in the same ablations that measure its outcome, on four models and two benchmarks, with one implementation of each component. Planning and the action space were ablated only at T4 with a 128k window, and every setting was run once per task. Treat these as hypotheses to validate on your own model and workload. See <a href="#limitations">Limitations</a>.</p>
+  </div>
+</section>
+
+<!-- ============================== HARNESS ============================== -->
+<section class="section" id="harness">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">The study</p>
+      <h2>One fixed loop, three swappable components</h2>
+      <p class="sec-lead">Harnesses are mostly evaluated as complete systems, so a gap between two agents does not reveal which component produced it. We build a lightweight harness around a fixed ReAct loop and vary three components, one at a time. The supporting machinery, such as workspace access controls and stuck detection, is the same in every setting.</p>
+    </header>
+
+    <div class="prose-grid">
+      <div class="prose-side">
+        <blockquote class="rq">
+          <p class="rq-label">Research question</p>
+          <p>Are harness components generally useful across settings, or does each component’s effectiveness depend on model capability, task type, and resource budget?</p>
+        </blockquote>
+      </div>
+      <div class="prose-side">
+        <div class="prior">
+          <h3>How this differs from prior work</h3>
+          <p>Earlier studies report that the preferred agent design depends on the model (<a href="https://arxiv.org/abs/2509.10769" target="_blank" rel="noopener">Bogavelli et al.</a>; <a href="https://arxiv.org/abs/2604.02547" target="_blank" rel="noopener">Mehtiyev and Assunção</a>). The closest study, <a href="https://arxiv.org/abs/2605.05716" target="_blank" rel="noopener">Liu (2026)</a>, ablates prompt-level scaffolding on short-horizon reasoning tasks without varying context pressure. We vary implementation-level planning, the action interface, and context management on long-horizon coding tasks, across model scale and an explicit context-window sweep.</p>
+        </div>
+        <details class="abstract">
+          <summary>Read the abstract</summary>
+          <p>Coding harnesses shape how autonomous coding agents translate model capabilities into long-horizon software-engineering performance, yet existing work typically evaluates harnesses as monolithic systems, leaving the effectiveness of individual components unclear. To enable component-level comparisons, we study this question with a lightweight coding harness whose execution loop is fixed while three components are varied: planning, action space, and context management. Across four models evaluated on SWE-Bench Verified and Terminal-Bench 2.1, we evaluate 176 matched settings spanning five context-management strategies, four context-window budgets, and targeted ablations of planning and action space. We find that: (1) Context management becomes increasingly valuable as the context-window budget tightens, with most of its benefit coming from preventing context-overflow failures. (2) Staging rule-based elision before LLM-based summarization provides the strongest overall efficiency among the context-management strategies, whereas making elided content recoverable adds machinery that models rarely use and yields no accuracy gain. (3) Planning shifts from an accuracy scaffold for weaker models to a cost saver for stronger models, with little change in accuracy. (4) Predefined tools improve performance for models with weaker bash proficiency, whereas bash-capable models can operate effectively with a bash-only interface and achieve substantially lower cost, especially on command-line-centric tasks. Trajectory-level analysis explains these effects: context management extends execution trajectories without substantially altering agent behavior, planning changes where trajectories stop, and the action space changes the granularity at which code is written. These findings inform model- and budget-aware harness design and provide a modular framework for evaluating future harness components.</p>
+        </details>
+      </div>
+    </div>
+
+    <figure class="fig fig-wide">
+      <div class="fig-head">
+        <p class="fig-title">Overview of the coding harness</p>
+        <a class="fig-open" href="assets/img/harness-overview.webp" data-zoom="img-harness"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: overview of the coding harness</span></a>
+      </div>
+      <div class="fig-frame">
+        <img id="img-harness" src="assets/img/harness-overview.webp" width="2809" height="1178" loading="lazy" decoding="async" alt="Flow diagram of the harness: the ReAct loop on top and the T4 context-management policy below." aria-describedby="desc-harness">
+      </div>
+      <figcaption><strong>Top:</strong> the ReAct loop. Planning enters through the injected plan, the action space through the exposed tool schemas, and context management through the history the model sees. <strong>Bottom:</strong> the full context-management policy (T4). Above the soft threshold <i>B</i><sub>1</sub>, bulky middle-region tool outputs are replaced by stubs (M1) and offloaded to an external store recoverable via <code>recall_event</code> (M2); above the hard threshold <i>B</i><sub>2</sub>, the oldest middle events are summarized (M3). The preamble and recent turns stay verbatim.</figcaption>
+      <details class="fig-desc"><summary>Text description</summary><p id="desc-harness">Top row, the ReAct loop: input assembly, with system prompt, task description, action schemas, current plan and managed context history, feeds the coding model; its tool calls run in a file system, terminal, web or memory tool inside a Docker or E2B environment; the observation is appended to the context history H. Bottom row, context management under T4: if tokens of H reach the soft threshold B1, old tool outputs in the middle part are replaced with short placeholders and the originals are saved to an external store, recoverable with recall_event; if tokens of H still reach the hard threshold B2, the middle part is folded into a running summary. System prompt, task and recent turns stay unchanged.</p></details>
+    </figure>
+
+    <div class="comp-grid">
+      <article class="comp" data-comp="cm">
+        <p class="comp-head"><span class="comp-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="comp-name">Context management</span><span class="comp-vary">5 strategies × 4 budgets</span></p>
+        <ul class="mech">
+          <li><b>M1 Elision</b> replaces stale, bulky tool outputs with short stubs.</li>
+          <li><b>M2 Recall</b> stores the originals externally and exposes <code>recall_event</code> to read them back.</li>
+          <li><b>M3 Summarization</b> folds the oldest history into a running summary, written by a separate tool-free call to the same model.</li>
+        </ul>
+      </article>
+      <article class="comp" data-comp="plan">
+        <p class="comp-head"><span class="comp-ico"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg></span><span class="comp-name">Planning</span><span class="comp-vary">on · off</span></p>
+        <p>An explicit, persistent task plan that the model maintains through an <code>update_plan</code> tool. The current plan is re-injected before every turn instead of being stored in the conversation history.</p>
+        <p class="comp-note">Turning it off removes the planning instructions, the reminders, the plan injection, and the tool. The ablation therefore measures this persistent scaffold, not planning as a general reasoning strategy.</p>
+      </article>
+      <article class="comp" data-comp="act">
+        <p class="comp-head"><span class="comp-ico"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg></span><span class="comp-name">Action space</span><span class="comp-vary">tools · bash-only</span></p>
+        <p>Eight predefined tools with typed schemas (<code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>list_files</code>, <code>glob_files</code>, <code>grep_text</code>, <code>web_fetch</code>, <code>bash</code>), or a single <code>bash</code> tool for all workspace interaction.</p>
+        <p class="comp-note">The file tools also enforce read-before-write checks and trigger post-edit diagnostics, so this compares complete interfaces, not tool counts. <code>update_plan</code> and <code>recall_event</code> stay available under bash-only. Web search is excluded so agents cannot look up the gold patch of a SWE-Bench issue.</p>
+      </article>
+    </div>
+
+    <div class="design-grid">
+      <div class="design-block">
+        <h3>Five context-management strategies</h3>
+        <div class="table-scroll">
+          <table class="tbl tier-tbl" role="table">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Strategy</th><th role="columnheader" scope="col" class="c">M1<span class="th-sub">Elision</span></th><th role="columnheader" scope="col" class="c">M2<span class="th-sub">Recall</span></th><th role="columnheader" scope="col" class="c">M3<span class="th-sub">Summary</span></th><th role="columnheader" scope="col">What it does</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th role="rowheader" scope="row"><span class="tier t0">T0</span></th><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td role="cell">No management. A run that outgrows the window terminates.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row"><span class="tier t1">T1</span></th><td class="c" role="cell"><svg class="ico yes" role="img" aria-label="yes"><use href="#i-check"/></svg></td><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td role="cell">Elision only. Elided content is discarded.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row"><span class="tier t2">T2</span></th><td class="c" role="cell"><svg class="ico yes" role="img" aria-label="yes"><use href="#i-check"/></svg></td><td class="c" role="cell"><svg class="ico yes" role="img" aria-label="yes"><use href="#i-check"/></svg></td><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td role="cell">Elision made reversible through <code>recall_event</code>.</td></tr>
+              <tr role="row"><th role="rowheader" scope="row"><span class="tier t3">T3</span></th><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td class="c" role="cell"><svg class="ico no" role="img" aria-label="no"><use href="#i-dash"/></svg></td><td class="c" role="cell"><svg class="ico yes" role="img" aria-label="yes"><use href="#i-check"/></svg></td><td role="cell">Summarization only.</td></tr>
+              <tr class="is-default" role="row"><th role="rowheader" scope="row"><span class="tier t4">T4</span></th><td class="c" role="cell"><svg class="ico yes" role="img" aria-label="yes"><use href="#i-check"/></svg></td><td class="c" role="cell"><svg class="ico yes" role="img" aria-label="yes"><use href="#i-check"/></svg></td><td class="c" role="cell"><svg class="ico yes" role="img" aria-label="yes"><use href="#i-check"/></svg></td><td role="cell">Staged: elide at <i>B</i><sub>1</sub>, summarize only if history still exceeds <i>B</i><sub>2</sub>. <span class="pill">default</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine"><i>B</i><sub>1</sub> = 0.6 and <i>B</i><sub>2</sub> = 0.85 of the usable window. T1–T3 have a single action each and trigger at <i>B</i><sub>2</sub>.</p>
+      </div>
+
+      <div class="design-block">
+        <h3>22 settings per model and benchmark</h3>
+        <div class="grid22" role="img" aria-label="Experiment grid: five context strategies, T0 to T4, crossed with four context windows, 32k to 128k, give 20 settings. Two more settings branch from T4 at 128k: planning off, and bash-only.">
+          <div class="g-corner"></div>
+          <div class="g-col">32k</div><div class="g-col">64k</div><div class="g-col">96k</div><div class="g-col">128k</div>
+          <div class="g-row"><span class="tier t0">T0</span></div><i></i><i></i><i></i><i></i>
+          <div class="g-row"><span class="tier t1">T1</span></div><i></i><i></i><i></i><i></i>
+          <div class="g-row"><span class="tier t2">T2</span></div><i></i><i></i><i></i><i></i>
+          <div class="g-row"><span class="tier t3">T3</span></div><i></i><i></i><i></i><i></i>
+          <div class="g-row"><span class="tier t4">T4</span></div><i></i><i></i><i></i><i class="g-base"></i>
+          <div class="g-branch">
+            <span class="g-branch-label">baseline<br>T4 · 128k</span>
+            <span class="g-chip g-chip-plan">planning off</span>
+            <span class="g-chip g-chip-act">bash-only</span>
+          </div>
+        </div>
+        <p class="grid22-sum"><b>20</b> context settings <span aria-hidden="true">+</span> <b>2</b> component ablations <span aria-hidden="true">=</span> <b>22</b>, <span class="nowrap">× 4 models × 2 benchmarks <span aria-hidden="true">=</span> <b>176</b></span></p>
+        <p class="fine">All 20 context settings run with planning on and the predefined tools. The two ablations change exactly one component of the T4 / 128k baseline.</p>
+      </div>
+    </div>
+
+    <details class="setup-box" id="setup-box" open>
+      <summary>Experimental setup: models, benchmarks, cost, limits, statistics</summary>
+      <dl class="setup">
+        <div><dt>Models</dt><dd>Nemotron-3 30B, 120B, and 550B form a within-family capability axis; Mistral-Medium-3.5-128B is a cross-family check. They serve as probes of capability and interaction style, not as optimization targets. All are served locally with temperature 0.</dd></div>
+        <div><dt>Benchmarks</dt><dd><b>SWE-Bench Verified</b>: 500 human-verified GitHub issues, repository-level repair. <b>Terminal-Bench 2.1</b>: 89 end-to-end tasks in a command-line environment.</dd></div>
+        <div><dt>Metrics and cost</dt><dd>Task success rate, and mean cost per task. Cost is token usage priced at OpenRouter list rates (August 2026), per 1M input / output tokens: $0.05 / $0.20 (30B), $0.08 / $0.45 (120B), $0.50 / $2.20 (550B), $1.50 / $7.50 (Mistral).</dd></div>
+        <div><dt>Limits</dt><dd>At most 300 steps per task and 16,384 output tokens per turn; tool results are truncated to 24k characters.</dd></div>
+        <div><dt>Statistics</dt><dd>Success rates are compared with two-sided exact McNemar tests on task-paired outcomes, with Benjamini–Hochberg control of the false discovery rate at 0.05 within each comparison family. Each setting is run once per task; costs are means and are not tested.</dd></div>
+        <div><dt>Reading the numbers</dt><dd>An asterisk marks a significant success-rate difference. Terminal-Bench has 89 tasks, so one task is 1.1 points and many of its contrasts are not individually significant; there the conclusions rest on consistent directions across models and budgets.</dd></div>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== FINDING 1 ============================== -->
+<section class="section section-alt finding" id="f1" data-comp="cm">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="fnum">Finding 01</span><span class="tag tag-cm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Context management</span></p>
+      <h2>Context management matters most when the context window is tight <a class="anchor" href="#f1" aria-label="Link to Finding 1">#</a></h2>
+      <p class="sec-lead">We measure its value as the success-rate gap between the managed strategies (T1–T4) and no management (T0). On average, the gap shrinks steadily as the window grows.</p>
+    </header>
+
+    <div class="split">
+      <div class="prose">
+        <p>Averaged over the four models, the managed–unmanaged gap falls from <b>35.7 to 2.7 points</b> on SWE-Bench Verified and from <b>9.3 to 2.8 points</b> on Terminal-Bench 2.1 as the window grows from 32k to 128k tokens.</p>
+        <p>Most of this gain comes from avoiding overflow. Without management, a run that outgrows its window is terminated. Averaged over models, the share of T0 runs that end this way falls from 78.7% to 8.7% on SWE-Bench and from 61.0% to 12.1% on Terminal-Bench across the same budgets, while <b>every managed strategy records zero overflow failures at every budget</b>.</p>
+        <p>As more unmanaged trajectories fit inside the window, the marginal accuracy benefit shrinks and becomes more model-dependent. The significance tests tell the same story: on SWE-Bench, managed strategies differ significantly from T0 in 16 of 16 model–strategy comparisons at 32k, then 14, 6, and 5 of 16 at 64k, 96k, and 128k. On Terminal-Bench, with only 89 tasks, the counts are 7, 4, 2, and 1 of 16.</p>
+      </div>
+
+      <div class="mini" aria-labelledby="gap-title">
+        <p class="mini-title" id="gap-title">Success-rate gain from managing context</p>
+        <p class="mini-sub">Mean of T1–T4 minus T0, in points, averaged over four models</p>
+        <div class="gap-cols">
+          <div>
+            <p class="gap-name">SWE-Bench Verified</p>
+            <ul class="hbars">
+              <li><span class="hb-l">32k</span><span class="hb-t"><span class="hb-f" style="--w:100%"></span></span><span class="hb-v">+35.7</span></li>
+              <li><span class="hb-l">64k</span><span class="hb-t"><span class="hb-f" style="--w:44.5%"></span></span><span class="hb-v">+15.9</span></li>
+              <li><span class="hb-l">96k</span><span class="hb-t"><span class="hb-f" style="--w:15.4%"></span></span><span class="hb-v">+5.5</span></li>
+              <li><span class="hb-l">128k</span><span class="hb-t"><span class="hb-f" style="--w:7.6%"></span></span><span class="hb-v">+2.7</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="gap-name">Terminal-Bench 2.1</p>
+            <ul class="hbars">
+              <li><span class="hb-l">32k</span><span class="hb-t"><span class="hb-f" style="--w:26.1%"></span></span><span class="hb-v">+9.3</span></li>
+              <li><span class="hb-l">64k</span><span class="hb-t"><span class="hb-f" style="--w:21%"></span></span><span class="hb-v">+7.5</span></li>
+              <li><span class="hb-l">96k</span><span class="hb-t"><span class="hb-f" style="--w:13.4%"></span></span><span class="hb-v">+4.8</span></li>
+              <li><span class="hb-l">128k</span><span class="hb-t"><span class="hb-f" style="--w:7.8%"></span></span><span class="hb-v">+2.8</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="fine">Both panels share one scale. Rows are context-window budgets.</p>
+      </div>
+    </div>
+
+    <figure class="fig">
+      <div class="fig-head">
+        <p class="fig-title">Success rate and window-overflow rate against the context-window budget</p>
+        <a class="fig-open" href="assets/img/fig-window-overflow.svg" data-zoom="img-window"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: success rate and window-overflow rate against the context-window budget</span></a>
+      </div>
+      <div class="fig-frame">
+        <img id="img-window" src="assets/img/fig-window-overflow.svg" width="1154" height="706" loading="lazy" decoding="async" alt="Eight line charts, one per model and benchmark: success rate and T0 overflow rate against the context-window budget." aria-describedby="desc-window">
+      </div>
+      <figcaption>How to read it: one panel per model and benchmark. Black is T0, no management. Light blue lines are T1–T4 individually, and solid blue is their mean. The orange dotted line (right axis) is the fraction of tasks T0 loses to window overflow. Every managed strategy records zero overflows at every budget, so one overflow curve suffices.</figcaption>
+      <details class="fig-desc"><summary>Text description</summary><p id="desc-window">Eight line charts with the context-window budget from 32k to 128k on the horizontal axis. On SWE-Bench, the success rate without management, T0, starts far below the managed strategies at 32k, between 6 and 13 percent for every model against 21 to 66 percent, and climbs toward them as the window grows. On Terminal-Bench the gaps are smaller and noisier. In every panel the share of runs T0 loses to window overflow falls steeply as the window grows. The managed strategies change much less with the budget than T0 does.</p></details>
+    </figure>
+
+    <aside class="takeaway">
+      <p class="takeaway-label">Takeaway</p>
+      <p>Context management reduces the sensitivity of task success to context-window capacity, enabling effective execution under tighter context budgets.</p>
+    </aside>
+    <p class="nextf"><a href="#f2">Next: Finding 2 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============================== FINDING 2 ============================== -->
+<section class="section section-alt finding" id="f2" data-comp="cm">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="fnum">Finding 02</span><span class="tag tag-cm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Context management</span></p>
+      <h2>Staging elision before summarization is the most efficient strategy <a class="anchor" href="#f2" aria-label="Link to Finding 2">#</a></h2>
+      <p class="sec-lead">Once context is managed at all, the strategies reach similar accuracy. Where they differ is cost.</p>
+    </header>
+
+    <div class="split">
+      <div class="prose">
+        <p>T4 achieves success rates comparable to T1–T3 with the <b>lowest mean cost in seven of eight model–benchmark pairs</b>. (Unmanaged T0 runs cost less still, but many of them end at the window limit.)</p>
+        <p>Peak context helps explain the difference. At 32k, the elision-only strategies (T1, T2) still fill roughly the whole window, whereas T3 and T4 stay well below it. Averaged over models and benchmarks, T4 has the lowest peak-context ratio at all four budgets.</p>
+        <p>T4 starts eliding at the soft threshold, 0.6 of the window, while T1–T3, which each have a single compaction step, act only at 0.85. On average it also calls the LLM summarizer less often than T3 at every budget, which suggests that cheap, early elision handles many cases before a summarization call is needed.</p>
+      </div>
+      <ul class="keynums">
+        <li><b>7<small class="mid">of</small>8</b><span>model–benchmark pairs where T4 has the lowest cost among managed strategies, averaged over the four budgets</span></li>
+        <li><b>4<small class="mid">of</small>4</b><span>window budgets at which T4 has the lowest peak-context ratio and the lowest cost among managed strategies, averaged over models and benchmarks</span></li>
+        <li><b>−0.36<small>pts</small></b><span>mean success-rate change from making elision reversible (T2 versus T1)</span></li>
+      </ul>
+    </div>
+
+    <figure class="fig fig-narrow">
+      <div class="fig-head">
+        <p class="fig-title">Context compression, mechanism use, and cost across context-window budgets</p>
+        <a class="fig-open" href="assets/img/fig-tier-mechanism.svg" data-zoom="img-mechanism"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: context compression, mechanism use, and cost across context-window budgets</span></a>
+      </div>
+      <div class="fig-frame">
+        <img id="img-mechanism" src="assets/img/fig-tier-mechanism.svg" width="1163" height="419" loading="lazy" decoding="async" alt="Three line charts over the four window budgets: peak context, mechanism invocations, and cost per task for T1 to T4." aria-describedby="desc-mechanism">
+      </div>
+      <figcaption>How to read it: equal-weight means over four models and two benchmarks. (a) Peak context as a fraction of the nominal window; lower means more effective compression. (b) Invocations per task of elision (M1, solid) and summarization (M3, dashed), on a log scale. (c) Mean cost per task. T4 is the green line.</figcaption>
+      <details class="fig-desc"><summary>Text description</summary><p id="desc-mechanism">Panel a, peak context divided by the window: at 32k, T1 and T2 start close to the full window while T3 and T4 start well below it; all four fall as the window grows and T4 stays lowest. Panel b, invocations per task on a log scale: T4 elides less often than T1 and T2 at small windows and calls summarization less often than T3 at every budget. Panel c, cost per task: cost rises with the window for every strategy, and T4 is the cheapest at every budget.</p></details>
+    </figure>
+
+    <details class="fig-more">
+      <summary>Per-model breakdown: success rate and cost for each strategy <span>figure</span></summary>
+      <figure class="fig">
+        <div class="fig-head">
+          <p class="fig-title">Success rate and cost for each strategy, per model and benchmark</p>
+          <a class="fig-open" href="assets/img/fig-tier-cost.svg" data-zoom="img-tiercost"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: success rate and cost for each strategy, per model</span></a>
+        </div>
+        <div class="fig-frame">
+          <img id="img-tiercost" src="assets/img/fig-tier-cost.svg" width="1139" height="700" loading="lazy" decoding="async" alt="Eight panels, one per model and benchmark: the range of success rates and the mean cost for each strategy, T0 to T4." aria-describedby="desc-tiercost">
+        </div>
+        <figcaption>How to read it: capsules span the minimum and maximum success rate over the four window budgets (bar: mean), so capsule height shows sensitivity to the budget. T4 is highlighted in green. The orange line (right axis) is the mean cost per task over the same budgets.</figcaption>
+        <details class="fig-desc"><summary>Text description</summary><p id="desc-tiercost">Eight panels with the five strategies T0 to T4 on the horizontal axis. Capsules show the range of success rates over the four window budgets. On SWE-Bench, T0 has a tall capsule and a low mean, while T1 to T4 have short capsules at similar heights; on Terminal-Bench the ranges are closer. An orange line shows mean cost per task: lowest for T0, highest for T1, T2 or T3, and dropping again for T4 in most panels.</p></details>
+      </figure>
+    </details>
+
+    <div class="sub">
+      <h3>Recall goes almost unused</h3>
+      <div class="split">
+        <div class="prose">
+          <p>T1 and T2 differ only in whether elided content can be recovered, which makes them a matched test of recall (M2). Across 32 model–benchmark–window comparisons, T2 beats T1 in 15, loses in 14, and ties in 3; the mean difference is −0.36 points.</p>
+          <p>Models rarely ask for the elided content. Of the 64 recall-enabled settings, <b>36 (56.3%) never call <code>recall_event</code></b>, and mean calls per task fall from 0.540 at 32k to 0.007 at 128k. Use is concentrated under the tightest budget and almost entirely in the smallest model. Even its heaviest-use setting (Terminal-Bench at 32k under T2, 4.3 calls per task) scores 3.4 points below elision alone, which is 3 of 89 tasks.</p>
+          <div class="artefact">
+            <p class="artefact-label">What the model sees in place of an elided tool output (T2, T4)</p>
+            <pre><code>[tool output elided: {N_LINES} lines / {N_CHARS} chars. Use recall_event({EVENT_ID}) for the full output, or re-read/re-run.]</code></pre>
+          </div>
+        </div>
+        <div class="mini">
+          <p class="mini-title" id="recall-title">Mean <code>recall_event</code> calls per task</p>
+          <p class="mini-sub">Recall-enabled strategies (T2, T4) by model and context window</p>
+          <div class="table-scroll">
+            <table class="tbl heat" id="recall-table" aria-labelledby="recall-title">
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col"><span class="sr-only">Strategy</span></th><th scope="col" class="n">32k</th><th scope="col" class="n">64k</th><th scope="col" class="n">96k</th><th scope="col" class="n">128k</th></tr>
+              </thead>
+              <!-- build:recall -->
+              <tbody>
+                <tr class="sub-h"><th scope="rowgroup" colspan="6">SWE-Bench Verified</th></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><th scope="row">T2</th><td class="n h2">0.146</td><td class="n h1">0.004</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr><th scope="row">T4</th><td class="n h3">0.472</td><td class="n h1">0.032</td><td class="n h1">0.002</td><td class="n h1">0.002</td></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><th scope="row">T2</th><td class="n h2">0.206</td><td class="n h1">0.008</td><td class="n h1">0.004</td><td class="n z">0</td></tr>
+                <tr><th scope="row">T4</th><td class="n h3">0.318</td><td class="n h1">0.010</td><td class="n h1">0.002</td><td class="n z">0</td></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><th scope="row">T2</th><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr><th scope="row">T4</th><td class="n h1">0.006</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><th scope="row">T2</th><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr><th scope="row">T4</th><td class="n h1">0.010</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+              </tbody>
+              <tbody>
+                <tr class="sub-h"><th scope="rowgroup" colspan="6">Terminal-Bench 2.1</th></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><th scope="row">T2</th><td class="n h5">4.326</td><td class="n h3">0.674</td><td class="n z">0</td><td class="n h1">0.045</td></tr>
+                <tr><th scope="row">T4</th><td class="n h4">2.708</td><td class="n h3">0.360</td><td class="n h2">0.169</td><td class="n h1">0.067</td></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><th scope="row">T2</th><td class="n h2">0.250</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr><th scope="row">T4</th><td class="n h1">0.022</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><th scope="row">T2</th><td class="n h1">0.022</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr><th scope="row">T4</th><td class="n h1">0.090</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr class="grp-top"><th scope="rowgroup" rowspan="2"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><th scope="row">T2</th><td class="n h1">0.022</td><td class="n z">0</td><td class="n z">0</td><td class="n z">0</td></tr>
+                <tr><th scope="row">T4</th><td class="n h1">0.045</td><td class="n h1">0.011</td><td class="n z">0</td><td class="n z">0</td></tr>
+              </tbody>
+              <!-- /build:recall -->
+            </table>
+          </div>
+          <p class="fine">A trajectory can call the tool more than once, so values above 1 are possible. Stronger shading means more calls. The planning and action-space ablations at T4 / 128k record no recall calls.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="takeaway">
+      <p class="takeaway-label">Takeaways</p>
+      <p>With comparable accuracy across context-management strategies, T4 achieves the best overall cost profile by using cheap early elision to reduce reliance on LLM summarization.</p>
+      <p>Models, especially stronger ones, almost never call <code>recall_event</code> to recover elided observations, so lossless recall yields no accuracy gain over elision alone.</p>
+    </aside>
+    <p class="nextf"><a href="#f3">Next: Finding 3 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============================== FINDING 3 ============================== -->
+<section class="section section-alt finding" id="f3" data-comp="plan">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="fnum">Finding 03</span><span class="tag tag-plan"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg>Planning</span></p>
+      <h2>Planning shifts from an accuracy scaffold to a cost saver as models get stronger <a class="anchor" href="#f3" aria-label="Link to Finding 3">#</a></h2>
+      <p class="sec-lead">The same planning scaffold does a different job for different models.</p>
+    </header>
+
+    <div class="split">
+      <div class="prose">
+        <p><b>For the weakest model, planning buys accuracy.</b> It raises Nemotron-3 30B’s success rate by 11.6 points on SWE-Bench (significant) and by 4.5 points on Terminal-Bench (4 of 89 tasks, not significant), at higher cost on both.</p>
+        <p><b>For the strongest models, planning buys efficiency.</b> For Nemotron-3 550B and Mistral-Medium-3.5-128B it lowers cost on both benchmarks, with small and non-significant decreases in success. On SWE-Bench, their costs fall by about 30% and 32% while success changes by −2.0 and −0.4 points. On Terminal-Bench the saving is about 40% for Mistral but only 3.6% for 550B.</p>
+        <p><b>In between, it depends on the task.</b> Nemotron-3 120B shows no consistent accuracy gain, and planning raises its cost on SWE-Bench but lowers it on Terminal-Bench.</p>
+        <p>Run statistics move the same way. On SWE-Bench, planning nearly quadruples the number of turns for the 30B model (+293%) but cuts turns by about a quarter for 550B and Mistral (−24% and −23%).</p>
+      </div>
+
+      <div class="mini">
+        <p class="mini-title" id="dplan-title">Planning off <span aria-hidden="true">→</span><span class="sr-only">to</span> on</p>
+        <p class="mini-sub">T4, 128k window, full tool set. Δ is on minus off, in points.</p>
+        <div class="table-scroll">
+          <table class="tbl delta" role="table" aria-labelledby="dplan-title">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Model</th><th role="columnheader" scope="col" class="n">Success rate (%)</th><th role="columnheader" scope="col" class="n">Δ</th><th role="columnheader" scope="col" class="n">Cost per task</th></tr>
+            </thead>
+              <!-- build:delta-planning -->
+              <tbody role="rowgroup">
+                <tr class="sub-h" role="row"><th role="columnheader" scope="rowgroup" colspan="4">SWE-Bench Verified</th></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><td role="cell" class="n" data-label="Success rate">13.6 <span class="to">→</span> 25.2</td><td role="cell" class="n d sig" data-label="Change">+11.6<sup>*</sup></td><td role="cell" class="n" data-label="Cost">$0.02 <span class="to">→</span> $0.09</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><td role="cell" class="n" data-label="Success rate">46.6 <span class="to">→</span> 44.0</td><td role="cell" class="n d" data-label="Change">−2.6</td><td role="cell" class="n" data-label="Cost">$0.25 <span class="to">→</span> $0.34</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><td role="cell" class="n" data-label="Success rate">67.8 <span class="to">→</span> 65.8</td><td role="cell" class="n d" data-label="Change">−2.0</td><td role="cell" class="n" data-label="Cost">$3.31 <span class="to">→</span> $2.33</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><td role="cell" class="n" data-label="Success rate">69.0 <span class="to">→</span> 68.6</td><td role="cell" class="n d" data-label="Change">−0.4</td><td role="cell" class="n" data-label="Cost">$4.65 <span class="to">→</span> $3.14</td></tr>
+              </tbody>
+              <tbody role="rowgroup">
+                <tr class="sub-h" role="row"><th role="columnheader" scope="rowgroup" colspan="4">Terminal-Bench 2.1</th></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><td role="cell" class="n" data-label="Success rate">9.0 <span class="to">→</span> 13.5</td><td role="cell" class="n d" data-label="Change">+4.5</td><td role="cell" class="n" data-label="Cost">$0.08 <span class="to">→</span> $0.14</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><td role="cell" class="n" data-label="Success rate">28.1 <span class="to">→</span> 28.1</td><td role="cell" class="n d" data-label="Change">0.0</td><td role="cell" class="n" data-label="Cost">$0.38 <span class="to">→</span> $0.28</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><td role="cell" class="n" data-label="Success rate">46.1 <span class="to">→</span> 44.9</td><td role="cell" class="n d" data-label="Change">−1.1</td><td role="cell" class="n" data-label="Cost">$2.52 <span class="to">→</span> $2.43</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><td role="cell" class="n" data-label="Success rate">39.3 <span class="to">→</span> 37.1</td><td role="cell" class="n d" data-label="Change">−2.2</td><td role="cell" class="n" data-label="Cost">$3.71 <span class="to">→</span> $2.22</td></tr>
+              </tbody>
+              <!-- /build:delta-planning -->
+          </table>
+        </div>
+        <p class="fine"><sup>*</sup>Significant under a paired McNemar test (Benjamini–Hochberg <i>q</i> &lt; 0.05). Significant differences are in bold.</p>
+      </div>
+    </div>
+
+    <figure class="fig fig-narrow">
+      <div class="fig-head">
+        <p class="fig-title">Performance and cost with and without planning</p>
+        <a class="fig-open" href="assets/img/fig-planning-effect.svg" data-zoom="img-planning"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: performance and cost with and without planning</span></a>
+      </div>
+      <div class="fig-frame">
+        <img id="img-planning" src="assets/img/fig-planning-effect.svg" width="1155" height="463" loading="lazy" decoding="async" alt="Two grouped bar charts: success rate and mean cost per task with planning off and on, for four models on two benchmarks." aria-describedby="desc-planning">
+      </div>
+      <figcaption>How to read it: (a) success rate and (b) mean cost per task with planning off (hollow bars) and on (filled bars), under T4, a 128k window, and the full tool set. Here colours denote models, not strategies.</figcaption>
+      <details class="fig-desc"><summary>Text description</summary><p id="desc-planning">Panel a, success rate: planning clearly raises the bar only for Nemotron-3 30B; for the other three models the two bars are nearly level. Panel b, mean cost per task: planning lowers cost markedly for Nemotron-3 550B and Mistral on SWE-Bench and for Mistral on Terminal-Bench, and slightly raises the small costs of Nemotron-3 30B.</p></details>
+    </figure>
+
+    <aside class="takeaway">
+      <p class="takeaway-label">Takeaway</p>
+      <p>Planning trades additional computation for accuracy on the weaker model, but primarily reduces cost on the stronger models; its value at intermediate capability remains task-type-dependent.</p>
+    </aside>
+    <p class="nextf"><a href="#f4">Next: Finding 4 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============================== FINDING 4 ============================== -->
+<section class="section section-alt finding" id="f4" data-comp="act">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow"><span class="fnum">Finding 04</span><span class="tag tag-act"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Action space</span></p>
+      <h2>Predefined tools scaffold bash-weak models; bash-only pays off for bash-capable ones <a class="anchor" href="#f4" aria-label="Link to Finding 4">#</a></h2>
+      <p class="sec-lead">Whether to hand a model a tool set or a bare shell depends on how well it works in bash, and on how shell-centric the task is.</p>
+    </header>
+
+    <div class="split">
+      <div class="prose">
+        <p><b>Nemotron-3 30B needs the tools.</b> They raise success by 15.0 points on SWE-Bench and 10.1 on Terminal-Bench, both significant. Under bash-only, the model keeps emitting tool calls that the interface does not offer: on Terminal-Bench, 66% of its bash-only trajectories terminate after such out-of-interface emissions, cutting the average trajectory from 71 to 15 turns.</p>
+        <p><b>Nemotron-3 120B gains less, but runs more efficiently.</b> The accuracy gains shrink to 1.6 and 4.5 points, neither significant, while the tools shorten average runs from 101 to 77 turns on SWE-Bench and from 96 to 70 on Terminal-Bench without increasing cost.</p>
+        <p><b>Nemotron-3 550B is better off without them.</b> Bash-only improves success by 3.6 points on SWE-Bench (significant) and by 5.6 on Terminal-Bench (5 of 89 tasks, not significant) while cutting cost by 52% and 30%, with 32% and 24% fewer tool calls. This is consistent with the model writing denser, composite shell commands instead of spreading work across predefined actions.</p>
+        <p><b>Mistral-Medium-3.5-128B splits by task type.</b> The tool set is worth 23.2 points on SWE-Bench (significant), yet bash-only adds 6.7 points on Terminal-Bench (6 of 89 tasks, not significant). With all tools available, Mistral already issues 71.9% of its Terminal-Bench workspace actions through bash, against 40.4% on SWE-Bench. And on SWE-Bench, 32.8% of its bash-only runs end without editing a file, versus 1.2% with the tools. On both benchmarks the more accurate interface is also the costlier one, so this is a trade-off, not a clear win.</p>
+        <p class="fine">“Bash-weak” and “bash-capable” are labels for how each model fared in this ablation; shell proficiency was not measured separately. Nemotron-3 30B lost heavily under bash-only on both benchmarks, Nemotron-3 550B held or gained on both, and Mistral depended on the benchmark. Only 550B was at least as accurate and cheaper with bash-only on both.</p>
+      </div>
+
+      <div class="mini">
+        <p class="mini-title" id="dtools-title">Bash-only <span aria-hidden="true">→</span><span class="sr-only">to</span> predefined tools</p>
+        <p class="mini-sub">T4, 128k window, planning on. Δ is tools minus bash-only, in points.</p>
+        <div class="table-scroll">
+          <table class="tbl delta" role="table" aria-labelledby="dtools-title">
+            <thead role="rowgroup">
+              <tr role="row"><th role="columnheader" scope="col">Model</th><th role="columnheader" scope="col" class="n">Success rate (%)</th><th role="columnheader" scope="col" class="n">Δ</th><th role="columnheader" scope="col" class="n">Cost per task</th></tr>
+            </thead>
+              <!-- build:delta-tools -->
+              <tbody role="rowgroup">
+                <tr class="sub-h" role="row"><th role="columnheader" scope="rowgroup" colspan="4">SWE-Bench Verified</th></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><td role="cell" class="n" data-label="Success rate">10.2 <span class="to">→</span> 25.2</td><td role="cell" class="n d sig" data-label="Change">+15.0<sup>*</sup></td><td role="cell" class="n" data-label="Cost">$0.03 <span class="to">→</span> $0.09</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><td role="cell" class="n" data-label="Success rate">42.4 <span class="to">→</span> 44.0</td><td role="cell" class="n d" data-label="Change">+1.6</td><td role="cell" class="n" data-label="Cost">$0.35 <span class="to">→</span> $0.34</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><td role="cell" class="n" data-label="Success rate">69.4 <span class="to">→</span> 65.8</td><td role="cell" class="n d sig" data-label="Change">−3.6<sup>*</sup></td><td role="cell" class="n" data-label="Cost">$1.11 <span class="to">→</span> $2.33</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><td role="cell" class="n" data-label="Success rate">45.4 <span class="to">→</span> 68.6</td><td role="cell" class="n d sig" data-label="Change">+23.2<sup>*</sup></td><td role="cell" class="n" data-label="Cost">$1.72 <span class="to">→</span> $3.14</td></tr>
+              </tbody>
+              <tbody role="rowgroup">
+                <tr class="sub-h" role="row"><th role="columnheader" scope="rowgroup" colspan="4">Terminal-Bench 2.1</th></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><td role="cell" class="n" data-label="Success rate">3.4 <span class="to">→</span> 13.5</td><td role="cell" class="n d sig" data-label="Change">+10.1<sup>*</sup></td><td role="cell" class="n" data-label="Cost">$0.02 <span class="to">→</span> $0.14</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><td role="cell" class="n" data-label="Success rate">23.6 <span class="to">→</span> 28.1</td><td role="cell" class="n d" data-label="Change">+4.5</td><td role="cell" class="n" data-label="Cost">$0.41 <span class="to">→</span> $0.28</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><td role="cell" class="n" data-label="Success rate">50.6 <span class="to">→</span> 44.9</td><td role="cell" class="n d" data-label="Change">−5.6</td><td role="cell" class="n" data-label="Cost">$1.70 <span class="to">→</span> $2.43</td></tr>
+                <tr role="row"><th role="rowheader" scope="row"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><td role="cell" class="n" data-label="Success rate">43.8 <span class="to">→</span> 37.1</td><td role="cell" class="n d" data-label="Change">−6.7</td><td role="cell" class="n" data-label="Cost">$2.75 <span class="to">→</span> $2.22</td></tr>
+              </tbody>
+              <!-- /build:delta-tools -->
+          </table>
+        </div>
+        <p class="fine"><sup>*</sup>Significant under a paired McNemar test (Benjamini–Hochberg <i>q</i> &lt; 0.05). Significant differences are in bold. A negative Δ means bash-only did better.</p>
+      </div>
+    </div>
+
+    <figure class="fig fig-narrow">
+      <div class="fig-head">
+        <p class="fig-title">Effect of the action space</p>
+        <a class="fig-open" href="assets/img/fig-tool-effect.svg" data-zoom="img-tools"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: effect of the action space</span></a>
+      </div>
+      <div class="fig-frame">
+        <img id="img-tools" src="assets/img/fig-tool-effect.svg" width="1167" height="437" loading="lazy" decoding="async" alt="Three bar charts for four models on two benchmarks: success rate and cost for bash-only against all tools, and the share of actions issued as bash." aria-describedby="desc-tools">
+      </div>
+      <figcaption>How to read it: (a) success rate and (b) mean cost per task for bash-only (hollow bars) against the full tool set (filled bars), under T4, a 128k window, and planning on. (c) Share of tool calls issued through <code>bash</code> when the full tool set is available. Here colours denote models, not strategies.</figcaption>
+      <details class="fig-desc"><summary>Text description</summary><p id="desc-tools">Panel a, success rate for bash-only, hollow bars, against all tools, filled bars: the tools give clearly higher bars for Nemotron-3 30B and slightly higher ones for 120B, bash-only is higher for Nemotron-3 550B on both benchmarks, and Mistral loses heavily with bash-only on SWE-Bench but gains on Terminal-Bench. Panel b, mean cost per task: bash-only is much cheaper for Nemotron-3 550B. Panel c, share of actions issued as bash when all tools are available: higher on Terminal-Bench than on SWE-Bench for every model.</p></details>
+    </figure>
+
+    <aside class="takeaway">
+      <p class="takeaway-label">Takeaway</p>
+      <p>The predefined tool set scaffolds weaker models that cannot reliably express intent through bash alone, but can add overhead for stronger models capable of composing complex, multi-step shell commands. The crossover also depends on how shell-centric the task type is.</p>
+    </aside>
+    <p class="nextf"><a href="#behavior">Next: what the trajectories show <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============================== BEHAVIOR ============================== -->
+<section class="section" id="behavior">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Trajectory analysis</p>
+      <h2>How each component changes what agents do</h2>
+      <p class="sec-lead">Aggregate results show <em>which</em> components matter. Annotated trajectories show <em>how</em>.</p>
+    </header>
+
+    <div class="judge">
+      <p>Every SWE-Bench turn and every Terminal-Bench action is labeled with its workflow phase by an LLM judge (GPT-5.5). To validate the judge, three annotators from the author team each labeled a disjoint third of a 200-trajectory sample with the same label sets. Agreement per annotator ranges from 88.7% to 98.4%.</p>
+      <ul class="judge-stats">
+        <li><b>15,610</b><span>human-labeled units</span></li>
+        <li><b>94.2%</b><span>judge–human agreement</span></li>
+        <li><b>0.929</b><span>Cohen’s <i>κ</i></span></li>
+      </ul>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Benchmark">
+        <button role="tab" id="tab-bswe" aria-controls="panel-bswe" aria-selected="true" type="button">SWE-Bench Verified</button>
+        <button role="tab" id="tab-btb" aria-controls="panel-btb" aria-selected="false" tabindex="-1" type="button">Terminal-Bench 2.1</button>
+      </div>
+      <div role="tabpanel" id="panel-bswe" aria-labelledby="tab-bswe">
+        <figure class="fig fig-wide">
+          <div class="fig-head">
+            <p class="fig-title">SWE-Bench trajectory profiles across harness configurations</p>
+            <a class="fig-open" href="assets/img/behavior-swe-components.webp" data-zoom="img-bswe"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: SWE-Bench trajectory profiles</span></a>
+          </div>
+          <div class="fig-frame">
+            <img id="img-bswe" src="assets/img/behavior-swe-components.webp" width="2491" height="1198" loading="lazy" decoding="async" alt="Twelve stacked-area charts for SWE-Bench: four models by three harness settings, showing the share of runs still active at each turn by phase." aria-describedby="desc-bswe">
+          </div>
+          <figcaption>How to read it: T4 and a 128k window throughout. Columns are models, rows are harness settings. The height of the stack is the fraction of runs still active at each turn, split by phase: Localize (find the relevant code), Reproduce (build or run a repro script), Fix (edit source), Verify (run tests), and Other (setup and auxiliary steps). Dashed lines mark the median trajectory length.</figcaption>
+          <details class="fig-desc"><summary>Text description</summary><p id="desc-bswe">Rows are planning with the full tool set, no planning with the full tool set, and planning with bash-only. Without planning, Nemotron-3 30B collapses to a median of 5 turns while Nemotron-3 550B runs longer, median 108 turns against 74, with the extra turns spent in verify. With bash-only, Mistral’s success rate drops from 69 to 45 percent.</p></details>
+        </figure>
+      </div>
+      <div role="tabpanel" id="panel-btb" aria-labelledby="tab-btb" data-initial="hidden">
+        <figure class="fig fig-wide">
+          <div class="fig-head">
+            <p class="fig-title">Terminal-Bench trajectory profiles across harness configurations</p>
+            <a class="fig-open" href="assets/img/behavior-tb-components.webp" data-zoom="img-btb"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: Terminal-Bench trajectory profiles</span></a>
+          </div>
+          <div class="fig-frame">
+            <img id="img-btb" src="assets/img/behavior-tb-components.webp" width="2491" height="1198" loading="lazy" decoding="async" alt="Twelve stacked-area charts for Terminal-Bench: four models by three harness settings, showing the share of runs still active at each step by phase." aria-describedby="desc-btb">
+          </div>
+          <figcaption>How to read it: T4 and a 128k window throughout. Columns are models, rows are harness settings. The height of the stack is the fraction of runs still active at each step, split by phase: Understand (inspect and search), Write code (create or modify files, set up the environment), Verify (execute, test, check outputs), and Other (navigation and general shell work). Dashed lines mark the median trajectory length.</figcaption>
+          <details class="fig-desc"><summary>Text description</summary><p id="desc-btb">Rows are planning with the full tool set, no planning with the full tool set, and planning with bash-only. With bash-only, Nemotron-3 30B terminates within about 15 turns at 3 percent success, while Nemotron-3 550B reaches 51 percent success with a shorter median trajectory, 31 against 47.</p></details>
+        </figure>
+      </div>
+    </div>
+
+    <div class="obs-grid">
+      <article class="obs obs-solo" data-comp="cm">
+        <span class="tag tag-cm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg>Context management</span>
+        <h3>Extends runs without substantially changing how agents work</h3>
+        <p>At 32k without management, SWE-Bench runs have median lengths of 20–30 turns; most end during Localize and few reach Verify. Every managed strategy extends execution to roughly 50–180 median turns while preserving the order and proportions of phases. At 128k the strategies barely differ.</p>
+        <a class="more" href="#tier-profiles">Profiles for every strategy and budget <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+
+      <article class="obs" data-comp="plan">
+        <span class="tag tag-plan"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg>Planning</span>
+        <h3>Changes where trajectories stop</h3>
+        <p>Removing planning cuts Nemotron-3 30B’s median SWE-Bench trajectory from 40 turns to 5, and most of its runs then end before any edit. For the stronger models, removing planning lengthens runs instead: from 74 to 108 turns for 550B and from 53 to 68 for Mistral, mostly in post-edit verification.</p>
+        <div class="obs-data">
+          <p class="tbl-cap" id="cap-term">SWE-Bench runs that end without an edit, and the subset stalled at localization (%), with planning off and on</p>
+          <div class="table-scroll">
+            <table class="tbl compact" aria-labelledby="cap-term">
+              <thead>
+                <tr><th scope="col" rowspan="2">Model</th><th scope="colgroup" colspan="2" class="c grp">No edit</th><th scope="colgroup" colspan="2" class="c grp">Stalled at loc.</th></tr>
+                <tr><th scope="col" class="n">Off</th><th scope="col" class="n">On</th><th scope="col" class="n">Off</th><th scope="col" class="n">On</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><td class="n hi">68.6</td><td class="n">27.8</td><td class="n hi">58.4</td><td class="n">10.4</td></tr>
+                <tr><th scope="row"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><td class="n">15.6</td><td class="n">24.4</td><td class="n">11.0</td><td class="n">17.8</td></tr>
+                <tr><th scope="row"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><td class="n">1.4</td><td class="n">2.4</td><td class="n">0.2</td><td class="n">0.6</td></tr>
+                <tr><th scope="row"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><td class="n">2.0</td><td class="n">1.2</td><td class="n">1.0</td><td class="n">0.6</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="obs" data-comp="act">
+        <span class="tag tag-act"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Action space</span>
+        <h3>Changes the granularity at which code is written</h3>
+        <p>With bash-only, Nemotron-3 550B’s median Terminal-Bench trajectory shortens from 47 to 31 turns while the share of write-code actions rises from 16% to 27%. For all four models, bash-only reduces re-patching of already-edited files and shifts file writes toward coarser create-or-replace actions.</p>
+        <div class="obs-data">
+          <p class="tbl-cap" id="cap-gran">Action granularity with predefined tools versus bash-only</p>
+          <div class="table-scroll">
+            <table class="tbl compact" aria-labelledby="cap-gran">
+              <thead>
+                <tr><th scope="col" rowspan="2">Model</th><th scope="colgroup" colspan="2" class="c grp">Re-patches</th><th scope="colgroup" colspan="2" class="c grp">Edit lines</th><th scope="colgroup" colspan="2" class="c grp">Create (%)</th></tr>
+                <tr><th scope="col" class="n">Tools</th><th scope="col" class="n">Bash</th><th scope="col" class="n">Tools</th><th scope="col" class="n">Bash</th><th scope="col" class="n">Tools</th><th scope="col" class="n">Bash</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="m-full">Nemotron-3 30B</span><span class="m-short">30B</span></th><td class="n">3.3</td><td class="n">0.4</td><td class="n">26</td><td class="n">13</td><td class="n">28</td><td class="n">64</td></tr>
+                <tr><th scope="row"><span class="m-full">Nemotron-3 120B</span><span class="m-short">120B</span></th><td class="n">2.8</td><td class="n">2.2</td><td class="n">22</td><td class="n">24</td><td class="n">39</td><td class="n">76</td></tr>
+                <tr><th scope="row"><span class="m-full">Nemotron-3 550B</span><span class="m-short">550B</span></th><td class="n">4.6</td><td class="n">1.5</td><td class="n">18</td><td class="n">54</td><td class="n">51</td><td class="n">76</td></tr>
+                <tr><th scope="row"><span class="m-full">Mistral-3.5 128B</span><span class="m-short">Mistral</span></th><td class="n">3.0</td><td class="n">1.3</td><td class="n">87</td><td class="n">68</td><td class="n">28</td><td class="n">57</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">Re-patches: mean edits per task to an already-edited file (SWE-Bench). Edit lines: median size of the largest edit (SWE-Bench). Create: share of file-writing actions that create or replace a file (Terminal-Bench).</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="stagebox">
+      <div class="stage-text">
+        <h3>Stronger models fail later in the repair pipeline</h3>
+        <p>For every unresolved SWE-Bench run, a judge assigns the <em>earliest</em> stage that went wrong. Under the default harness, more than half of Nemotron-3 30B’s unresolved runs never reach the right file. Nemotron-3 550B and Mistral usually find the right file and lines, then fail at writing the patch.</p>
+        <p>The ablations move this boundary. Removing planning or the predefined tools from the 30B model pushes its file-localization share from 56.3% to 73.8% and 76.6%. Bash-only pushes Mistral’s from 16.0% to 41.4%: its 23.2-point drop originates before the repair step, not in patch quality. The stage labels come from the same judge, validated on 50 diagnoses.</p>
+      </div>
+      <div class="stage-chart">
+        <p class="mini-title">Earliest failed stage of unresolved SWE-Bench runs</p>
+        <p class="mini-sub">T4, 128k window, planning on, full tool set. Share of unresolved runs (%).</p>
+        <ul class="segs">
+          <li>
+            <span class="seg-name">Nemotron-3 30B <small>374 unresolved</small></span>
+            <span class="seg" role="img" aria-label="Nemotron-3 30B: file localization 56.3 percent, line localization 9.1 percent, patch implementation 32.4 percent, verification 2.1 percent">
+              <span class="sp s1" style="flex-grow:56.3">56</span><span class="sp s2" style="flex-grow:9.1">9</span><span class="sp s3" style="flex-grow:32.4">32</span><span class="sp s4" style="flex-grow:2.1"></span>
+            </span>
+          </li>
+          <li>
+            <span class="seg-name">Nemotron-3 120B <small>280 unresolved</small></span>
+            <span class="seg" role="img" aria-label="Nemotron-3 120B: file localization 44.3 percent, line localization 8.9 percent, patch implementation 44.6 percent, verification 2.1 percent">
+              <span class="sp s1" style="flex-grow:44.3">44</span><span class="sp s2" style="flex-grow:8.9">9</span><span class="sp s3" style="flex-grow:44.6">45</span><span class="sp s4" style="flex-grow:2.1"></span>
+            </span>
+          </li>
+          <li>
+            <span class="seg-name">Nemotron-3 550B <small>171 unresolved</small></span>
+            <span class="seg" role="img" aria-label="Nemotron-3 550B: file localization 16.4 percent, line localization 11.7 percent, patch implementation 64.9 percent, verification 7.0 percent">
+              <span class="sp s1" style="flex-grow:16.4">16</span><span class="sp s2" style="flex-grow:11.7">12</span><span class="sp s3" style="flex-grow:64.9">65</span><span class="sp s4" style="flex-grow:7">7</span>
+            </span>
+          </li>
+          <li>
+            <span class="seg-name">Mistral-3.5 128B <small>157 unresolved</small></span>
+            <span class="seg" role="img" aria-label="Mistral-Medium-3.5-128B: file localization 16.0 percent, line localization 16.7 percent, patch implementation 60.3 percent, verification 7.1 percent">
+              <span class="sp s1" style="flex-grow:16">16</span><span class="sp s2" style="flex-grow:16.7">17</span><span class="sp s3" style="flex-grow:60.3">60</span><span class="sp s4" style="flex-grow:7.1">7</span>
+            </span>
+          </li>
+        </ul>
+        <ul class="seg-legend" aria-hidden="true">
+          <li><span class="sw s1"></span>File localization</li>
+          <li><span class="sw s2"></span>Line localization</li>
+          <li><span class="sw s3"></span>Patch implementation</li>
+          <li><span class="sw s4"></span>Verification</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="tier-profiles" id="tier-profiles">
+      <summary>Browse trajectory profiles for every context strategy and budget <span>8 figures</span></summary>
+      <p class="tp-lead">Rows are T0–T4, columns are models, with planning on and the predefined tools. At 32k the unmanaged row (T0) ends early; by 128k all five rows look alike.</p>
+      <div class="filters" id="tier-filters">
+        <div class="segctl" role="radiogroup" aria-label="Benchmark" data-key="bench">
+          <button type="button" role="radio" aria-checked="true" data-val="swe">SWE-Bench Verified</button>
+          <button type="button" role="radio" aria-checked="false" data-val="tb">Terminal-Bench 2.1</button>
+        </div>
+        <div class="segctl" role="radiogroup" aria-label="Context window" data-key="win">
+          <button type="button" role="radio" aria-checked="true" data-val="32k">32k</button>
+          <button type="button" role="radio" aria-checked="false" data-val="64k">64k</button>
+          <button type="button" role="radio" aria-checked="false" data-val="96k">96k</button>
+          <button type="button" role="radio" aria-checked="false" data-val="128k">128k</button>
+        </div>
+      </div>
+      <ul class="nojs-only tier-links">
+        <li>SWE-Bench Verified: <a href="assets/img/behavior-swe-tiers-32k.webp">32k</a>, <a href="assets/img/behavior-swe-tiers-64k.webp">64k</a>, <a href="assets/img/behavior-swe-tiers-96k.webp">96k</a>, <a href="assets/img/behavior-swe-tiers-128k.webp">128k</a></li>
+        <li>Terminal-Bench 2.1: <a href="assets/img/behavior-tb-tiers-32k.webp">32k</a>, <a href="assets/img/behavior-tb-tiers-64k.webp">64k</a>, <a href="assets/img/behavior-tb-tiers-96k.webp">96k</a>, <a href="assets/img/behavior-tb-tiers-128k.webp">128k</a></li>
+      </ul>
+      <figure class="fig fig-wide">
+        <div class="fig-head">
+          <p class="fig-title" id="tier-title">SWE-Bench Verified trajectory profiles at a 32k window</p>
+          <a class="fig-open" id="tier-open" href="assets/img/behavior-swe-tiers-32k.webp" data-zoom="tier-img"><svg class="ico" aria-hidden="true"><use href="#i-zoom"/></svg><span class="fig-open-label">Enlarge</span><span class="sr-only"> figure: trajectory profiles across context strategies</span></a>
+        </div>
+        <div class="fig-frame">
+          <img id="tier-img" src="assets/img/behavior-swe-tiers-32k.webp" width="2204" height="1712" loading="lazy" decoding="async" alt="SWE-Bench Verified trajectory profiles at a 32k context window: a grid of stacked-area charts with one row per context strategy, T0 to T4, and one column per model, showing the share of runs still active at each turn by behavior phase.">
+        </div>
+        <figcaption>The annotations in each panel give the success rate and mean cost per task.</figcaption>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section class="section section-alt" id="results">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Full results</p>
+      <h2>Explore all 176 settings</h2>
+      <p class="sec-lead">Every number here is read from the result tables of the paper’s latest revision. Pick a benchmark and a model, or <a href="assets/data/results.csv" download="harness-design-results.csv">download everything as CSV</a>.</p>
+    </header>
+
+    <div class="viz-root" id="explorer">
+      <noscript><p class="noscript">The interactive explorer needs JavaScript. All 176 settings are in the <a href="assets/data/results.csv">CSV file</a> and in the appendix of <a href="https://arxiv.org/abs/2609.20804">the paper</a>.</p></noscript>
+
+      <div class="exp-charts">
+        <div class="filters" id="exp-filters">
+          <div class="segctl" role="radiogroup" aria-label="Benchmark" data-key="bench">
+            <button type="button" role="radio" aria-checked="true" data-val="swe">SWE-Bench Verified</button>
+            <button type="button" role="radio" aria-checked="false" data-val="tb">Terminal-Bench 2.1</button>
+          </div>
+          <div class="segctl" role="radiogroup" aria-label="Model" data-key="model">
+            <button type="button" role="radio" aria-checked="false" data-val="n30">Nemotron-3 30B</button>
+            <button type="button" role="radio" aria-checked="false" data-val="n120">Nemotron-3 120B</button>
+            <button type="button" role="radio" aria-checked="true" data-val="n550">Nemotron-3 550B</button>
+            <button type="button" role="radio" aria-checked="false" data-val="mistral">Mistral-3.5 128B</button>
+          </div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-head">
+            <h3>Context strategies across window budgets</h3>
+            <ul class="legend" id="tier-legend" aria-label="Context-management strategies; select one to highlight it"></ul>
+          </div>
+          <div class="chart-grid">
+            <figure class="chart-card">
+              <figcaption><b>Success rate</b> <span id="sr-sub">% of tasks resolved</span></figcaption>
+              <div class="chart" id="chart-sr"></div>
+              <p class="fine sigkey"><span class="mk mk-on" aria-hidden="true"></span>Filled marker: differs significantly from T0 at the same window (paired McNemar test, Benjamini–Hochberg <i>q</i> &lt; 0.05). <span class="mk mk-off" aria-hidden="true"></span>Hollow: not significant. T0 is the reference. <span id="sr-note"></span></p>
+            </figure>
+            <figure class="chart-card">
+              <figcaption><b>Mean cost per task</b> <span>US dollars</span></figcaption>
+              <div class="chart" id="chart-cost"></div>
+              <p class="fine">Costs are means over tasks and are not tested for significance. The vertical axis of each chart rescales with the selected model.</p>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-block">
+        <div class="exp-head exp-head-row">
+          <div>
+            <h3>All 22 settings</h3>
+            <p class="exp-sub" id="table-sub" aria-live="polite">Success rate (SR, %) and mean cost per task ($).</p>
+          </div>
+          <a class="btn btn-sm" href="assets/data/results.csv" download="harness-design-results.csv"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download CSV</a>
+        </div>
+        <div class="segctl table-bench" role="radiogroup" aria-label="Benchmark shown in the table" data-key="bench">
+          <button type="button" role="radio" aria-checked="true" data-val="swe">SWE-Bench Verified</button>
+          <button type="button" role="radio" aria-checked="false" data-val="tb">Terminal-Bench 2.1</button>
+        </div>
+        <div class="segctl table-model" role="radiogroup" aria-label="Model shown in the table" data-key="model">
+          <button type="button" role="radio" aria-checked="false" data-val="n30">30B</button>
+          <button type="button" role="radio" aria-checked="false" data-val="n120">120B</button>
+          <button type="button" role="radio" aria-checked="true" data-val="n550">550B</button>
+          <button type="button" role="radio" aria-checked="false" data-val="mistral">Mistral</button>
+        </div>
+        <div class="table-scroll" id="full-table-wrap"></div>
+        <p class="fine"><b>Bold</b>: each model’s highest success rate on this benchmark. <sup>*</sup>Significant difference from the matched baseline (two-sided exact McNemar test, Benjamini–Hochberg <i>q</i> &lt; 0.05): T0 at the same window for T1–T4, and T4 / 128k for the two ablations.</p>
+      </div>
+    </div>
+    <p class="fine" id="version-note"><b>Version note.</b> This page follows the latest revision of the paper. Compared with arXiv v1, three Terminal-Bench table entries differ (Nemotron-3 550B at 32k under T1 and T2: 31.46 here, 33.33 in v1; Nemotron-3 120B with bash-only: 23.60 here, 23.56 in v1), and so do two numbers in the text: the average Terminal-Bench gain from managing context at 32k (9.3 points here, 9.5 in v1) and the bash-only cost saving for Nemotron-3 550B on SWE-Bench (52% here, 53% in v1). The figures on this page plot the values given here.</p>
+  </div>
+</section>
+
+<!-- ============================== LIMITATIONS ============================== -->
+<section class="section" id="limitations">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Scope</p>
+      <h2>Limitations</h2>
+    </header>
+    <div class="lim-grid">
+      <article>
+        <h3>Specific implementations</h3>
+        <p>We estimate the conditional effects of these components as implemented here, not a universally optimal harness. Planning uses one prompt and update mechanism; context management uses one threshold-based policy with fixed compaction settings. The action-space ablation is a bundled interface change (tool availability, prompts, file-state tracking, post-edit diagnostics), so it does not isolate tool count or action granularity.</p>
+      </article>
+      <article>
+        <h3>Coverage and statistical power</h3>
+        <p>Planning and the action space are ablated only at T4 / 128k; a full factorial study would be needed to test other combinations. Each setting is run once per task, and Terminal-Bench has only 89 tasks, so many of its contrasts do not reach significance. Conclusions there rest on consistent directions across models and context budgets.</p>
+      </article>
+      <article>
+        <h3>External validity</h3>
+        <p>The study covers four models from two families and two coding benchmarks, of which SWE-Bench Verified is Python-only. Model size is an imperfect proxy for capability. The crossover points reported here should be validated before being transferred to other model families, harness implementations, or task types.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CITE ============================== -->
+<section class="section section-alt" id="cite">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow">Citation</p>
+      <h2>Cite this work</h2>
+    </header>
+    <div class="cite-grid">
+      <div class="bib">
+        <button class="btn btn-sm bib-copy" id="bib-copy" type="button"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+        <pre id="bibtex" tabindex="0"><code>@article{fan2026harness,
+  title         = {An Empirical Study of Harness Design
+                   for Coding Agents},
+  author        = {Fan, Run-Ze and Zhang, Zihao and Ma, Simin and
+                   Hu, Yebowen and Wang, Shouju and Song, Kaiqiang and
+                   Liu, Fei and Zamani, Hamed and Wang, Xiaoyang},
+  journal       = {arXiv preprint arXiv:2609.20804},
+  year          = {2026},
+  eprint        = {2609.20804},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2609.20804}
+}</code></pre>
+      </div>
+      <div class="avail">
+        <h3>What is available</h3>
+        <ul>
+          <li><b>Now, in the paper.</b> Every prompt shown to the model, every tool description, and all serving and harness hyperparameters are reproduced in the appendix.</li>
+          <li><b>Now, on this page.</b> Success rate and cost for all 176 settings, as a <a href="assets/data/results.csv" download="harness-design-results.csv">CSV file</a>.</li>
+          <li><b>Coming.</b> The harness implementation, the evaluation scripts, and the annotated trajectories.</li>
+        </ul>
+        <div class="cite-links">
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2609.20804" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg>Read the paper on arXiv</a>
+          <a class="btn" href="https://github.com/RZFan525/coding-harness-design" target="_blank" rel="noopener"><svg class="ico ico-solid" aria-hidden="true"><use href="#i-github"/></svg>GitHub repository</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 The authors. Figures and results follow the latest revision of the paper (<a href="#version-note">version note</a>). Page updated December 2026.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <div class="lb-bar">
+    <p class="lb-hint" id="lb-hint">Click the figure to zoom in, then drag or scroll to pan. Esc closes.</p>
+    <a class="btn btn-sm" id="lb-open" href="#" target="_blank" rel="noopener">Open image <svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    <button class="icon-btn" id="lb-close" type="button" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div>
+</dialog>
+
+<div class="tooltip" id="tooltip" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
