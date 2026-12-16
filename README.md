@@ -40,7 +40,7 @@ python3 tools/build_data.py /path/to/paper/tables
 tools/build_figures.sh /path/to/paper/figures
 ```
 
-The narrative text and the remaining small tables in `index.html` are written by hand. The link-preview image, `docs/assets/img/og.png`, is a 1200 × 630 screenshot of [`tools/og.html`](tools/og.html). The affiliation logos in `docs/assets/img/logos/` are the ones on the paper's title page, downscaled.
+The narrative text and the remaining small tables in `index.html` are written by hand. The link-preview image, `docs/assets/img/og.png`, is a 1200 × 630 screenshot of [`tools/og.html`](tools/og.html), taken with the repository served over HTTP so that the web fonts load. The affiliation logos in `docs/assets/img/logos/` are the ones on the paper's title page, downscaled.
 
 The numbers on the page follow the latest revision of the paper. Where they differ from arXiv v1, the page says so in a version note under the results table.
 
@@ -63,4 +63,4 @@ The numbers on the page follow the latest revision of the paper. Where they diff
 
 ## License
 
-Code in this repository is released under the [Apache License 2.0](LICENSE). The fonts bundled with the project page (Inter, Newsreader, JetBrains Mono) are licensed under the SIL Open Font License 1.1; see [`docs/assets/fonts/LICENSES.txt`](docs/assets/fonts/LICENSES.txt). The affiliation logos are trademarks of their respective institutions, appear only to identify the authors' affiliations, and are not covered by the Apache license.
+Code in this repository is released under the [Apache License 2.0](LICENSE). The fonts bundled with the project page (Roboto, JetBrains Mono) are licensed under the SIL Open Font License 1.1; see [`docs/assets/fonts/LICENSES.txt`](docs/assets/fonts/LICENSES.txt). The affiliation logos are trademarks of their respective institutions, appear only to identify the authors' affiliations, and are not covered by the Apache license.

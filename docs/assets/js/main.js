@@ -36,7 +36,7 @@
 
   /* ------------------------------------------------------------------ theme */
   var themeBtn = $('#theme-toggle');
-  var THEME_COLOR = { light: '#f8f6f1', dark: '#0f1114' };
+  var THEME_COLOR = { light: '#ffffff', dark: '#0f1114' };
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     if (themeBtn) themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');

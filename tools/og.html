@@ -1,39 +1,39 @@
 <!doctype html>
 <html lang="en" data-theme="light"><head><meta charset="utf-8">
-<!-- Source of docs/assets/img/og.png, the link-preview image: a 1200 x 630 screenshot of this page. -->
+<!-- Source of docs/assets/img/og.png, the link-preview image: a 1200 x 630 screenshot of this page.
+     Serve the repository root over HTTP before taking it, so that the web fonts load. -->
 <link rel="stylesheet" href="../docs/assets/css/style.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
-  body { background: var(--bg); position: relative; font-size: 16px; }
-  body::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(22,24,29,.2) 1.2px, transparent 1.4px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(80% 120% at 100% 0%, #000 0%, transparent 58%); mask-image: radial-gradient(80% 120% at 100% 0%, #000 0%, transparent 58%); }
-  .og { position: absolute; inset: 0; padding: 54px 64px 50px; display: flex; flex-direction: column; }
-  .og-top { display: flex; align-items: center; gap: 14px; font: 620 22px var(--font-sans); color: var(--ink); }
-  .og-top svg { width: 40px; height: 40px; }
-  .og-id { margin-left: auto; font: 550 20px var(--font-mono); color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: 99px; padding: 9px 18px; }
-  .og-title { margin: 30px 0 0; font-family: var(--font-serif); font-weight: 500; font-size: 64px; line-height: 1.02; letter-spacing: -0.024em; color: var(--ink); max-width: 1000px; font-optical-sizing: auto; }
-  .og-sub { margin: 16px 0 0; font: 450 22px/1.42 var(--font-sans); color: var(--ink-2); max-width: 900px; text-wrap: balance; }
-  .og-sub b { color: var(--ink); font-weight: 640; }
-  .og-stats { margin-top: 26px; display: grid; grid-template-columns: 1.1fr 1.2fr 0.86fr 0.84fr; gap: 0; border-top: 1px solid var(--line-2); }
-  .og-stat { padding: 18px 22px 0 0; }
-  .og-stat + .og-stat { padding-left: 22px; border-left: 1px solid var(--line); }
-  .og-stat b { display: block; font: 660 36px/1.1 var(--font-sans); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
-  .og-stat b small { font-size: 18px; font-weight: 560; letter-spacing: 0; color: var(--ink-2); margin-left: 4px; }
-  .og-stat span { display: block; margin-top: 6px; font: 480 16.5px/1.35 var(--font-sans); color: var(--ink-2); }
+  body { background: var(--bg); font-size: 16px; }
+  .og { position: absolute; inset: 0; padding: 50px 64px 44px; display: flex; flex-direction: column; }
+  .og-top { display: flex; align-items: center; gap: 14px; font: 500 23px var(--font-sans); color: var(--ink); }
+  .og-top svg { width: 44px; height: 44px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .og-top span span { font-weight: 400; color: var(--ink-3); }
+  .og-id { margin-left: auto; font: 500 19px var(--font-mono); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 9px 18px; }
+  .og-title { margin: 30px 0 0; font: 500 62px/1.1 var(--font-sans); letter-spacing: -0.012em; color: var(--ink); max-width: 1010px; }
+  .og-sub { margin: 16px 0 0; font: 400 23px/1.45 var(--font-sans); color: var(--ink-3); max-width: 1000px; text-wrap: balance; }
+  .og-sub b { color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .og-stats { margin-top: 30px; display: grid; grid-template-columns: 1.12fr 1.2fr 0.84fr 0.84fr; gap: 14px; }
+  .og-stat { border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 15px; }
+  .og-stat b { display: block; font: 500 35px/1.1 var(--font-sans); letter-spacing: -0.012em; color: var(--accent-fill); white-space: nowrap; }
+  .og-stat b small { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); margin-left: 4px; }
+  .og-stat span { display: block; margin-top: 6px; font: 400 15.5px/1.38 var(--font-sans); color: var(--ink-3); }
   .og-stat span i { font-style: normal; white-space: nowrap; }
-  .og-row { margin-top: auto; display: flex; align-items: center; gap: 12px; }
-  .og-pill { display: inline-flex; align-items: center; gap: 10px; font: 620 20px var(--font-sans); padding: 10px 18px 10px 14px; border-radius: 99px; white-space: nowrap; }
-  .og-pill svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .og-row { margin-top: auto; display: flex; align-items: center; gap: 10px; }
+  .og-pill { display: inline-flex; align-items: center; gap: 9px; font: 500 19px var(--font-sans); padding: 9px 17px 9px 13px; border-radius: 999px; white-space: nowrap; }
+  .og-pill svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .og-cm { color: var(--cm); background: var(--cm-soft); } .og-plan { color: var(--plan); background: var(--plan-soft); } .og-act { color: var(--act); background: var(--act-soft); }
-  .og-meta { margin-left: auto; font: 520 19px var(--font-sans); color: var(--ink-3); white-space: nowrap; }
+  .og-meta { margin-left: auto; font: 400 18.5px var(--font-sans); color: var(--ink-3); white-space: nowrap; }
 </style></head>
 <body><div class="og">
   <div class="og-top">
-    <svg viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="#16181d"/><rect x="6" y="7" width="16" height="3.4" rx="1.7" fill="#5fd09a"/><rect x="6" y="12.3" width="11" height="3.4" rx="1.7" fill="#9db0ff"/><rect x="6" y="17.6" width="14" height="3.4" rx="1.7" fill="#f59a78"/></svg>
-    <span>Project page</span>
+    <svg viewBox="0 0 32 32"><g class="bm-ring"><path class="bm-cm" d="M7.94 7.66A11.6 11.6 0 0 1 24.06 7.66"/><path class="bm-plan" d="M27.26 13.19A11.6 11.6 0 0 1 19.20 27.15"/><path class="bm-act" d="M12.80 27.15A11.6 11.6 0 0 1 4.74 13.19"/></g><path class="bm-prompt" d="M11.6 11.7 16.1 16l-4.5 4.3M17.6 20.3h3.6"/></svg>
+    <span>Harness Design <span>for Coding Agents</span></span>
     <span class="og-id">arXiv:2609.20804</span>
   </div>
   <div class="og-title">An Empirical Study of Harness Design for Coding Agents</div>
-  <p class="og-sub">What does each part of a coding harness actually buy? <b>176 matched settings</b> show that it depends on the model, the task, and the context budget.</p>
+  <p class="og-sub">How much of a coding agent&rsquo;s performance comes from its harness? <b>176 settings</b> show that the same design choice can help one model and hurt another.</p>
   <div class="og-stats">
     <div class="og-stat"><b>+35.7 &rarr; +2.7<small>pts</small></b><span>SWE-Bench gain from managing context, 32k &rarr; 128k window</span></div>
     <div class="og-stat"><b>7<small>of</small> 8</b><span>model&ndash;benchmark pairs where staged compaction is the cheapest managed strategy</span></div>

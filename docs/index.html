@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Empirical Study of Harness Design for Coding Agents</title>
-<meta name="description" content="What a coding-harness component buys depends on the model, the task, and the context budget. A controlled ablation of context management, planning, and the action space across 176 matched settings, four models, and two benchmarks.">
+<meta name="description" content="How much of a coding agent’s performance comes from its harness? A modular coding harness and 176 experimental settings on SWE-Bench Verified and Terminal-Bench 2.1 show that the same design choice can help one model and make another slower, more expensive, or less accurate.">
 <link rel="canonical" href="https://rzfan525.github.io/coding-harness-design/">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f8f6f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Harness Design for Coding Agents">
 <meta property="og:title" content="An Empirical Study of Harness Design for Coding Agents">
-<meta property="og:description" content="What a coding-harness component buys depends on the model, the task, and the context budget. We ablate context management, planning, and the action space across 176 matched settings.">
+<meta property="og:description" content="How much of a coding agent’s performance comes from its harness? 176 settings across context management, planning, and tools show that the same design choice can help one model and hurt another.">
 <meta property="og:url" content="https://rzfan525.github.io/coding-harness-design/">
 <meta property="og:image" content="https://rzfan525.github.io/coding-harness-design/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An Empirical Study of Harness Design for Coding Agents: 176 matched settings show that what each harness component buys depends on the model, the task, and the context budget.">
+<meta property="og:image:alt" content="An Empirical Study of Harness Design for Coding Agents: 176 experimental settings show that the same harness design choice can help one model and hurt another.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="An Empirical Study of Harness Design for Coding Agents">
-<meta name="twitter:description" content="What a coding-harness component buys depends on the model, the task, and the context budget: 176 matched settings across context management, planning, and the action space.">
+<meta name="twitter:description" content="How much of a coding agent’s performance comes from its harness? 176 settings across context management, planning, and tools show that the same design choice can help one model and hurt another.">
 <meta name="twitter:image" content="https://rzfan525.github.io/coding-harness-design/assets/img/og.png">
-<meta name="twitter:image:alt" content="An Empirical Study of Harness Design for Coding Agents: 176 matched settings show that what each harness component buys depends on the model, the task, and the context budget.">
+<meta name="twitter:image:alt" content="An Empirical Study of Harness Design for Coding Agents: 176 experimental settings show that the same harness design choice can help one model and hurt another.">
 
 <meta name="citation_title" content="An Empirical Study of Harness Design for Coding Agents">
 <meta name="citation_author" content="Fan, Run-Ze">
@@ -43,8 +43,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>
@@ -95,6 +94,7 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></symbol>
@@ -107,7 +107,7 @@
 <header class="nav" id="top">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" aria-label="Harness Design for Coding Agents, back to top">
-      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" class="bm-bg"/><rect x="6" y="7" width="16" height="3.4" rx="1.7" class="bm-cm"/><rect x="6" y="12.3" width="11" height="3.4" rx="1.7" class="bm-plan"/><rect x="6" y="17.6" width="14" height="3.4" rx="1.7" class="bm-act"/></svg>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><g class="bm-ring"><path class="bm-cm" d="M7.94 7.66A11.6 11.6 0 0 1 24.06 7.66"/><path class="bm-plan" d="M27.26 13.19A11.6 11.6 0 0 1 19.20 27.15"/><path class="bm-act" d="M12.80 27.15A11.6 11.6 0 0 1 4.74 13.19"/></g><path class="bm-prompt" d="M11.6 11.7 16.1 16l-4.5 4.3M17.6 20.3h3.6"/></svg>
       <span class="brand-text">Harness Design <span class="brand-sub">for Coding Agents</span></span>
     </a>
     <button class="icon-btn nav-menu" id="nav-menu" type="button" aria-label="Open section menu" aria-expanded="false" aria-controls="nav-links">
@@ -135,65 +135,90 @@
 
 <!-- ============================== HERO ============================== -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-main">
-      <p class="eyebrow-row">
-        <a class="chip chip-mono" href="https://arxiv.org/abs/2609.20804" target="_blank" rel="noopener">arXiv:2609.20804</a>
-        <span class="chip">cs.AI</span>
-        <span class="chip">September 2026</span>
-      </p>
-      <h1>An Empirical Study of Harness Design for Coding Agents</h1>
+  <div class="wrap hero-inner">
+    <ul class="hero-logos" aria-label="Affiliations">
+      <li><img src="assets/img/logos/umass.webp" width="113" height="96" alt=""><span>UMass Amherst</span></li>
+      <li><img class="is-wordmark" src="assets/img/logos/zoom.webp" width="319" height="72" alt="Zoom"></li>
+      <li><img src="assets/img/logos/emory.webp" width="96" height="96" alt=""><span>Emory University</span></li>
+      <li><img src="assets/img/logos/unc-charlotte.webp" width="77" height="96" alt=""><span>UNC Charlotte</span></li>
+    </ul>
 
-      <div class="byline">
-        <ul class="authors" aria-label="Authors">
-          <li><a href="https://rzfan525.github.io/" target="_blank" rel="noopener">Run-Ze Fan</a><sup>1,*,†</sup></li>
-          <li><a href="https://zihaozhang0817.github.io/" target="_blank" rel="noopener">Zihao Zhang</a><sup>3,*,†</sup></li>
-          <li><a href="https://scholar.google.com/citations?user=FkBB5McAAAAJ" target="_blank" rel="noopener">Simin Ma</a><sup>2</sup></li>
-          <li><a href="https://yebowenhu.github.io/" target="_blank" rel="noopener">Yebowen Hu</a><sup>2</sup></li>
-          <li><a href="https://scholar.google.com/citations?user=ut74MgsAAAAJ" target="_blank" rel="noopener">Shouju Wang</a><sup>4,†</sup></li>
-          <li><a href="https://i2u.world/" target="_blank" rel="noopener">Kaiqiang Song</a><sup>2</sup></li>
-          <li><a href="https://www.cs.emory.edu/~fliu40/" target="_blank" rel="noopener">Fei Liu</a><sup>3</sup></li>
-          <li><a href="https://groups.cs.umass.edu/zamani/" target="_blank" rel="noopener">Hamed Zamani</a><sup>1</sup></li>
-          <li><a href="https://xyang0.github.io/" target="_blank" rel="noopener">Xiaoyang Wang</a><sup>2</sup></li>
-        </ul>
-        <ul class="affils" aria-label="Affiliations">
-          <li title="University of Massachusetts Amherst"><sup>1</sup><img class="affil-logo" src="assets/img/logos/umass.webp" width="113" height="96" alt=""><span class="sr-only">University of Massachusetts Amherst</span><span aria-hidden="true">UMass Amherst</span></li>
-          <li title="Zoom Video Communications"><sup>2</sup><img class="affil-logo affil-wordmark" src="assets/img/logos/zoom.webp" width="319" height="72" alt="Zoom Video Communications"></li>
-          <li title="Emory University"><sup>3</sup><img class="affil-logo" src="assets/img/logos/emory.webp" width="96" height="96" alt=""><span>Emory University</span></li>
-          <li title="University of North Carolina at Charlotte"><sup>4</sup><img class="affil-logo" src="assets/img/logos/unc-charlotte.webp" width="77" height="96" alt=""><span class="sr-only">University of North Carolina at Charlotte</span><span aria-hidden="true">UNC Charlotte</span></li>
-        </ul>
-        <p class="affil-notes"><sup>*</sup>Equal contribution <span class="sep" aria-hidden="true">·</span> <sup>†</sup>Work completed during internships at Zoom Video Communications</p>
-        <p class="contact">Contact: <a href="mailto:runzefan@cs.umass.edu">runzefan@cs.umass.edu</a>, <a href="mailto:zihao.zhang@emory.edu">zihao.zhang@emory.edu</a>, <a href="mailto:Xiaoyang.W@zoom.us">Xiaoyang.W@zoom.us</a></p>
-      </div>
+    <h1>An Empirical Study of Harness Design for Coding Agents</h1>
 
-      <p class="deck">What a harness component buys depends on the model, the task, and the context budget.</p>
-      <p class="lede">On SWE-Bench Verified, the same predefined tool set adds 15.0 points of success for Nemotron-3 30B, and costs Nemotron-3 550B 3.6 points at about twice the price. We take a coding harness apart and ablate <strong>context management</strong>, <strong>planning</strong>, and the <strong>action space</strong> across 176 matched settings to show when each one pays.</p>
-
-      <div class="cta">
-        <a class="btn btn-primary" href="https://arxiv.org/abs/2609.20804" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg>Read the paper</a>
-        <a class="btn" href="https://arxiv.org/pdf/2609.20804" target="_blank" rel="noopener">PDF</a>
-        <a class="btn" href="#cite"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>Cite</a>
-      </div>
-      <p class="scope">Scope: four models, two benchmarks, four context-window budgets, one run per task. 51,832 agent runs in total.</p>
+    <div class="byline">
+      <ul class="authors" aria-label="Authors">
+        <li><a href="https://rzfan525.github.io/" target="_blank" rel="noopener">Run-Ze Fan</a><sup>1,*,†</sup></li>
+        <li><a href="https://zihaozhang0817.github.io/" target="_blank" rel="noopener">Zihao Zhang</a><sup>3,*,†</sup></li>
+        <li><a href="https://scholar.google.com/citations?user=FkBB5McAAAAJ" target="_blank" rel="noopener">Simin Ma</a><sup>2</sup></li>
+        <li><a href="https://yebowenhu.github.io/" target="_blank" rel="noopener">Yebowen Hu</a><sup>2</sup></li>
+        <li><a href="https://scholar.google.com/citations?user=ut74MgsAAAAJ" target="_blank" rel="noopener">Shouju Wang</a><sup>4,†</sup></li>
+        <li><a href="https://i2u.world/" target="_blank" rel="noopener">Kaiqiang Song</a><sup>2</sup></li>
+        <li><a href="https://www.cs.emory.edu/~fliu40/" target="_blank" rel="noopener">Fei Liu</a><sup>3</sup></li>
+        <li><a href="https://groups.cs.umass.edu/zamani/" target="_blank" rel="noopener">Hamed Zamani</a><sup>1</sup></li>
+        <li><a href="https://xyang0.github.io/" target="_blank" rel="noopener">Xiaoyang Wang</a><sup>2</sup></li>
+      </ul>
+      <ul class="affils" aria-label="Affiliation key">
+        <li><sup>1</sup>University of Massachusetts Amherst</li>
+        <li><sup>2</sup>Zoom Video Communications</li>
+        <li><sup>3</sup>Emory University</li>
+        <li><sup>4</sup>University of North Carolina at Charlotte</li>
+      </ul>
+      <p class="affil-notes"><sup>*</sup>Equal contribution <span class="sep" aria-hidden="true">·</span> <sup>†</sup>Work completed during internships at Zoom Video Communications</p>
+      <p class="contact">Contact: <a href="mailto:runzefan@cs.umass.edu">runzefan@cs.umass.edu</a>, <a href="mailto:zihao.zhang@emory.edu">zihao.zhang@emory.edu</a>, <a href="mailto:Xiaoyang.W@zoom.us">Xiaoyang.W@zoom.us</a></p>
     </div>
 
-    <aside class="keyres" id="findings" aria-labelledby="keyres-title">
-      <p class="keyres-title" id="keyres-title">Four findings</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2609.20804" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-paper"/></svg>Paper</a>
+      <a class="btn btn-primary" href="https://arxiv.org/pdf/2609.20804" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>PDF</a>
+      <a class="btn btn-primary" href="#results"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Results</a>
+      <a class="btn btn-primary" href="#cite"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>Cite</a>
+    </div>
+    <p class="hero-meta">arXiv:2609.20804 <span aria-hidden="true">·</span> September 2026</p>
+
+    <div class="intro">
+      <p class="intro-q">How much of a coding agent’s performance comes from its harness?</p>
+      <p class="intro-body">Most coding agents are evaluated as complete systems, making it difficult to tell which parts of the harness actually improve performance. We built a modular coding harness to study three common design choices: how agents manage context, how they plan, and which tools they use. Across 176 experimental settings on SWE-Bench Verified and Terminal-Bench 2.1, we find that the same design choice can improve one model’s performance while making another slower, more expensive, or less accurate.</p>
+    </div>
+
+    <ul class="tiles" aria-label="What we tested">
+      <li><b>3</b><span class="tile-name">Harness components</span><span class="tile-sub">context management, <span class="nowrap">planning, action space</span></span></li>
+      <li><b>4</b><span class="tile-name">Models</span><span class="tile-sub"><span class="nowrap">Nemotron-3 30B, 120B, 550B</span> <span class="nowrap">Mistral-Medium-3.5-128B</span></span></li>
+      <li><b>2</b><span class="tile-name">Benchmarks</span><span class="tile-sub"><span class="nowrap">SWE-Bench Verified</span> <span class="nowrap">Terminal-Bench 2.1</span></span></li>
+      <li><b>4</b><span class="tile-name">Context budgets</span><span class="tile-sub">32k, 64k, 96k, and <span class="nowrap">128k tokens</span></span></li>
+      <li><b>176</b><span class="tile-name">Matched settings</span><span class="tile-sub"><span class="nowrap">22 for each model</span> <span class="nowrap">and benchmark</span></span></li>
+      <li><b>51,832</b><span class="tile-name">Agent runs</span><span class="tile-sub">one per task <span class="nowrap">in every setting</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== FOUR FINDINGS ============================== -->
+<section class="section section-alt glance" id="glance" aria-labelledby="glance-title">
+  <div class="wrap">
+    <h2 class="glance-title" id="glance-title">Four findings</h2>
+    <p class="glance-sub">The paper’s takeaways, each linked to its evidence.</p>
+
+    <aside class="keyres" id="findings" aria-labelledby="glance-title">
       <ol class="keyres-list">
         <li data-comp="cm"><a href="#f1">
-          <span class="kr-title">Context management matters most when the window is tight</span>
+          <span class="kr-comp">Context management</span>
+          <span class="kr-take">Context management reduces the sensitivity of task success to context-window capacity, enabling effective execution under tighter context budgets.</span>
           <span class="kr-stats"><span><b>+35.7<svg class="ico ico-arrow" role="img" aria-label="to"><use href="#i-arrow"/></svg>+2.7<small>pts</small></b><em>success gained by managing context, as the window grows from 32k to 128k</em></span></span>
         </a></li>
         <li data-comp="cm"><a href="#f2">
-          <span class="kr-title">Elide first, summarize only when needed</span>
-          <span class="kr-stats"><span><b>7<small class="mid">of</small>8</b><em>model–benchmark pairs where staged compaction is the cheapest managed strategy</em></span></span>
+          <span class="kr-comp">Context management</span>
+          <span class="kr-take">With comparable accuracy across context-management strategies, T4 achieves the best overall cost profile by using cheap early elision to reduce reliance on LLM summarization.</span>
+          <span class="kr-stats"><span><b>7<small class="mid">of</small>8</b><em>model–benchmark pairs where T4, the staged strategy, is the cheapest managed one</em></span></span>
+          <span class="kr-take">Models, especially stronger ones, almost never call <code>recall_event</code> to recover elided observations, so lossless recall yields no accuracy gain over elision alone.</span>
+          <span class="kr-stats"><span><b>56.3<small class="u">%</small></b><em>of recall-enabled settings never call the recall tool</em></span></span>
         </a></li>
         <li data-comp="plan"><a href="#f3">
-          <span class="kr-title">Planning buys accuracy for weaker models and savings for stronger ones</span>
+          <span class="kr-comp">Planning</span>
+          <span class="kr-take">Planning trades additional computation for accuracy on the weaker model, but primarily reduces cost on the stronger models; its value at intermediate capability remains task-type-dependent.</span>
           <span class="kr-stats kr-2"><span><b>+11.6<small>pts</small></b><em>Nemotron-3 30B</em></span><span><b>−30<small class="u">%</small><small>cost</small></b><em>Nemotron-3 550B</em></span></span>
         </a></li>
         <li data-comp="act"><a href="#f4">
-          <span class="kr-title">Tools for bash-weak models, bash-only for bash-capable ones</span>
+          <span class="kr-comp">Action space</span>
+          <span class="kr-take">The predefined tool set scaffolds weaker models that cannot reliably express intent through bash alone, but can add overhead for stronger models capable of composing complex, multi-step shell commands. The crossover also depends on how shell-centric the task type is.</span>
           <span class="kr-stats kr-2"><span><b>+15.0<small>pts</small></b><em>with tools, <span class="nowrap">Nemotron-3 30B</span></em></span><span><b>−52<small class="u">%</small><small>cost</small></b><em>with bash-only, <span class="nowrap">Nemotron-3 550B</span></em></span></span>
         </a></li>
       </ol>
@@ -201,6 +226,7 @@
     </aside>
   </div>
 </section>
+
 
 <!-- ============================== TEASER ============================== -->
 <section class="section section-flush" id="overview">
@@ -220,7 +246,7 @@
 </section>
 
 <!-- ============================== GUIDE ============================== -->
-<section class="section section-ink" id="guide">
+<section class="section section-tint" id="guide">
   <div class="wrap">
     <header class="sec-head">
       <p class="eyebrow">In practice</p>
