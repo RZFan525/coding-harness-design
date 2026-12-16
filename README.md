@@ -2,11 +2,13 @@
 
 [**Project page**](https://rzfan525.github.io/coding-harness-design/) · [**Paper (arXiv:2609.20804)**](https://arxiv.org/abs/2609.20804) · [PDF](https://arxiv.org/pdf/2609.20804)
 
-Run-Ze Fan\*†, Zihao Zhang\*†, Simin Ma, Yebowen Hu, Shouju Wang†, Kaiqiang Song, Fei Liu, Hamed Zamani, Xiaoyang Wang
+[Run-Ze Fan](https://rzfan525.github.io/)<sup>1,\*,†</sup>, [Zihao Zhang](https://zihaozhang0817.github.io/)<sup>3,\*,†</sup>, [Simin Ma](https://scholar.google.com/citations?user=FkBB5McAAAAJ)<sup>2</sup>, [Yebowen Hu](https://yebowenhu.github.io/)<sup>2</sup>, [Shouju Wang](https://scholar.google.com/citations?user=ut74MgsAAAAJ)<sup>4,†</sup>, [Kaiqiang Song](https://i2u.world/)<sup>2</sup>, [Fei Liu](https://www.cs.emory.edu/~fliu40/)<sup>3</sup>, [Hamed Zamani](https://groups.cs.umass.edu/zamani/)<sup>1</sup>, [Xiaoyang Wang](https://xyang0.github.io/)<sup>2</sup>
 
-University of Massachusetts Amherst · Zoom Video Communications · Emory University · University of North Carolina at Charlotte
+<sup>1</sup>University of Massachusetts Amherst · <sup>2</sup>Zoom Video Communications · <sup>3</sup>Emory University · <sup>4</sup>University of North Carolina at Charlotte
 
 <sub>\* Equal contribution. † Work completed during internships at Zoom Video Communications.</sub>
+
+<sub>Contact: runzefan@cs.umass.edu, zihao.zhang@emory.edu, Xiaoyang.W@zoom.us</sub>
 
 Coding agents are usually compared as whole systems, which hides what each part of the harness contributes. We hold the execution loop of a lightweight coding harness fixed and ablate three components (context management, planning, and the action space) across 176 matched settings: for each of four models on two benchmarks (SWE-Bench Verified and Terminal-Bench 2.1), five context-management strategies under four context-window budgets, plus one planning ablation and one action-space ablation.
 
@@ -18,10 +20,6 @@ Coding agents are usually compared as whole systems, which hides what each part 
 4. **Predefined tools help models with weaker bash proficiency, while bash-capable models work well with a bash-only interface at much lower cost,** especially on command-line-centric tasks.
 
 The [project page](https://rzfan525.github.io/coding-harness-design/) walks through the evidence and lets you explore all 176 settings.
-
-## Code and data
-
-Coming soon: the harness implementation, evaluation scripts, and annotated trajectories.
 
 ## Project page
 
@@ -42,7 +40,7 @@ python3 tools/build_data.py /path/to/paper/tables
 tools/build_figures.sh /path/to/paper/figures
 ```
 
-The narrative text and the remaining small tables in `index.html` are written by hand. The link-preview image, `docs/assets/img/og.png`, is a 1200 × 630 screenshot of [`tools/og.html`](tools/og.html).
+The narrative text and the remaining small tables in `index.html` are written by hand. The link-preview image, `docs/assets/img/og.png`, is a 1200 × 630 screenshot of [`tools/og.html`](tools/og.html). The affiliation logos in `docs/assets/img/logos/` are the ones on the paper's title page, downscaled.
 
 The numbers on the page follow the latest revision of the paper. Where they differ from arXiv v1, the page says so in a version note under the results table.
 
@@ -65,4 +63,4 @@ The numbers on the page follow the latest revision of the paper. Where they diff
 
 ## License
 
-Code in this repository is released under the [Apache License 2.0](LICENSE). The fonts bundled with the project page (Inter, Newsreader, JetBrains Mono) are licensed under the SIL Open Font License 1.1; see [`docs/assets/fonts/LICENSES.txt`](docs/assets/fonts/LICENSES.txt).
+Code in this repository is released under the [Apache License 2.0](LICENSE). The fonts bundled with the project page (Inter, Newsreader, JetBrains Mono) are licensed under the SIL Open Font License 1.1; see [`docs/assets/fonts/LICENSES.txt`](docs/assets/fonts/LICENSES.txt). The affiliation logos are trademarks of their respective institutions, appear only to identify the authors' affiliations, and are not covered by the Apache license.
